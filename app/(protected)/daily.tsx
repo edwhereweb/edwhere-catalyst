@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import { OptionButton } from '@/components/study/OptionButton';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useRouter } from 'expo-router';
@@ -15,6 +16,7 @@ import { useGetDailyQuery, useSubmitDailyMutation } from '@/store/api/gamificati
 import { useTheme } from '@/theme/ThemeProvider';
 
 export default function DailyScreen() {
+  usePreventScreenCapture('daily');
   const { theme } = useTheme();
   const { colors, spacing } = theme;
   const router = useRouter();

@@ -31,6 +31,9 @@ export interface MockTest {
   description: string;
   /** What the real process looks like, as reported by candidates. */
   pattern: string[];
+  /** Null when the test has no attempt limit. */
+  maxAttempts: number | null;
+  attemptsLeft: number | null;
   sections: MockSection[];
   coding: { minutes: number; problems: CodingProblem[] };
 }
@@ -44,6 +47,7 @@ export interface MockTestSummary {
   codingCount: number;
   totalMinutes: number;
   attempts: number;
+  maxAttempts: number | null;
   bestPercent: number | null;
 }
 
@@ -60,6 +64,7 @@ export interface MockAttemptResult {
   score: number;
   total: number;
   totalSeconds: number;
+  attemptsLeft: number | null;
   sections: {
     key: string;
     correct: number;
@@ -68,4 +73,21 @@ export interface MockAttemptResult {
     review: { correctIndex: number; explanation: string }[];
   }[];
   coding: { key: string; approach: string }[];
+}
+
+export interface MockLeaderboardEntry {
+  rank: number;
+  name: string;
+  percent: number;
+  score: number;
+  total: number;
+  minutes: number;
+  isCurrentUser: boolean;
+}
+
+export interface MockLeaderboard {
+  participants: number;
+  entries: MockLeaderboardEntry[];
+  /** Set only when the student is outside the top entries. */
+  me?: MockLeaderboardEntry;
 }

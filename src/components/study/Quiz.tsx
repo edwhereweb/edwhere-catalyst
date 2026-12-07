@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import { OptionButton } from './OptionButton';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -14,6 +15,7 @@ interface Props {
 }
 
 export function Quiz({ topicId, questions }: Props) {
+  usePreventScreenCapture('quiz');
   const { theme } = useTheme();
   const { colors, spacing } = theme;
   const [answers, setAnswers] = useState<number[]>(() => questions.map(() => -1));
