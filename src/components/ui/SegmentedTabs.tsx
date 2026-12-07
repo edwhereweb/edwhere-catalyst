@@ -9,15 +9,15 @@ interface Props {
   onChange: (key: string) => void;
 }
 
-/** Underlined tab row, as used on the Jobs screen. */
+/** Pill switch, as used on the Jobs and Labs screens. */
 export function SegmentedTabs({ tabs, value, onChange }: Props) {
   const { theme } = useTheme();
-  const { colors, spacing } = theme;
+  const { colors, spacing, radii } = theme;
 
   return (
     <View
       accessibilityRole="tablist"
-      style={{ flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.outlineVariant }}
+      style={{ flexDirection: 'row', gap: spacing.xs, padding: spacing.xs, borderRadius: radii.full, backgroundColor: colors.muted }}
     >
       {tabs.map((tab) => {
         const selected = tab.key === value;
@@ -28,14 +28,15 @@ export function SegmentedTabs({ tabs, value, onChange }: Props) {
             accessibilityState={{ selected }}
             onPress={() => onChange(tab.key)}
             style={{
-              paddingVertical: spacing.sm + 4,
-              paddingHorizontal: spacing.md,
-              marginBottom: -1,
-              borderBottomWidth: 2,
-              borderBottomColor: selected ? colors.primary : 'transparent',
+              flex: 1,
+              minHeight: 40,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: radii.full,
+              backgroundColor: selected ? colors.card : 'transparent',
             }}
           >
-            <Text variant="button" color={selected ? colors.primary : colors.mutedForeground}>
+            <Text variant="button" color={selected ? colors.foreground : colors.mutedForeground}>
               {tab.label}
             </Text>
           </TouchableOpacity>

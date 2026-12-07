@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Text } from '../ui/Text';
 import { Button } from '../ui/Button';
-import { IconTile } from '../ui/IconTile';
+import { Illustration } from '../ui/Illustration';
 
 interface Props {
   message?: string;
@@ -22,7 +22,7 @@ export function ErrorState({ message = 'Something went wrong.', onRetry }: Props
         gap: theme.spacing.md,
       }}
     >
-      <IconTile icon="alert-circle-outline" tone="red" size={64} />
+      <Illustration icon="cloud-offline-outline" mark="close" size={160} />
       <Text variant="body" color={theme.colors.foreground} style={{ textAlign: 'center' }}>
         {message}
       </Text>

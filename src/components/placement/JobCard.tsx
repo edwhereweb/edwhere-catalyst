@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { Button } from '../ui/Button';
 import { Text } from '../ui/Text';
 import type { Job } from '@/types/placement';
+import { accentFor, accents } from '@/theme/themes';
 
 interface Props {
   job: Job;
@@ -16,7 +17,7 @@ function JobTag({ label, variant }: Job['tags'][number]) {
   const { theme } = useTheme();
   const { colors, radii, spacing } = theme;
   const map = {
-    primary: { bg: colors.primaryLight, fg: colors.primary },
+    primary: { bg: colors.brandLight, fg: colors.brand },
     secondary: { bg: colors.xpLight, fg: colors.xp },
     tertiary: { bg: colors.successLight, fg: colors.success },
   };
@@ -67,7 +68,7 @@ export function JobCard({ job, onPress, style }: Props) {
             width: 56,
             height: 56,
             borderRadius: radii.lg,
-            backgroundColor: colors.surfaceContainer,
+            backgroundColor: accents[accentFor(job.company)],
             alignItems: 'center',
             justifyContent: 'center',
             overflow: 'hidden',
@@ -80,7 +81,7 @@ export function JobCard({ job, onPress, style }: Props) {
               resizeMode="cover"
             />
           ) : (
-            <Text variant="h3" color={colors.primary}>
+            <Text variant="h3" color={colors.heroForeground}>
               {job.company.charAt(0).toUpperCase()}
             </Text>
           )}

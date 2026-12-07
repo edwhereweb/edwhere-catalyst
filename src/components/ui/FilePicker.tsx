@@ -47,7 +47,7 @@ export function FilePicker({ label, hint, fileName, types, maxSizeBytes, onChang
             backgroundColor: colors.surfaceContainerLow,
           }}
         >
-          <Ionicons name="document-text-outline" size={20} color={colors.primary} />
+          <Ionicons name="document-text-outline" size={20} color={colors.brand} />
           <Text variant="small" style={{ flex: 1 }} numberOfLines={1}>
             {fileName}
           </Text>
@@ -74,7 +74,7 @@ export function FilePicker({ label, hint, fileName, types, maxSizeBytes, onChang
             borderColor: colors.outlineVariant,
           }}
         >
-          <Ionicons name="cloud-upload-outline" size={28} color={colors.primary} />
+          <Ionicons name="cloud-upload-outline" size={28} color={colors.brand} />
           <Text variant="small">Tap to upload</Text>
           <Text variant="label" color={colors.mutedForeground}>
             {hint}

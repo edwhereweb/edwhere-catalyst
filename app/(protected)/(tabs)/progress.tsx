@@ -12,6 +12,7 @@ import { QueryState } from '@/components/feedback/QueryState';
 import { useGetInProgressQuery } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatRelativeTime } from '@/utils/format';
+import { Banner } from '@/components/ui/Banner';
 
 export default function ProgressScreen() {
   const { theme } = useTheme();
@@ -25,6 +26,14 @@ export default function ProgressScreen() {
         title="In Progress"
         subtitle={data ? `Last updated ${formatRelativeTime(data.lastUpdated)}` : undefined}
       />
+      {data ? (
+        <Banner
+          accent="violet"
+          icon="stats-chart-outline"
+          title="You are moving"
+          message={`${data.hoursInvested} hours invested so far.`}
+        />
+      ) : null}
       <QueryState
         isLoading={isLoading}
         isError={isError || !data}

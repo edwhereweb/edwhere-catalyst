@@ -90,7 +90,7 @@ export function AttachmentField({ projectId, stageId, value, onChange, revision,
           }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <Ionicons name="document-text-outline" size={20} color={colors.primary} />
+            <Ionicons name="document-text-outline" size={20} color={colors.brand} />
             <Text variant="small" style={{ flex: 1 }} numberOfLines={1}>
               {a.name || 'Untitled file'}
             </Text>
@@ -144,7 +144,7 @@ export function AttachmentField({ projectId, stageId, value, onChange, revision,
             opacity: uploading ? 0.6 : 1,
           }}
         >
-          <Ionicons name="cloud-upload-outline" size={28} color={colors.primary} />
+          <Ionicons name="cloud-upload-outline" size={28} color={colors.brand} />
           <Text variant="small">{uploading ? 'Uploading…' : 'Add file'}</Text>
           <Text variant="label" color={colors.mutedForeground}>
             Tap to upload · {room} more allowed

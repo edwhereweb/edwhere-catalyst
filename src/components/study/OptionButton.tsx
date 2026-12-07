@@ -17,8 +17,8 @@ interface Props {
 /** One answer choice: lettered badge, tinted when picked, green/red once graded. */
 export function OptionButton({ letter, label, chosen, state, disabled, onPress }: Props) {
   const { colors, spacing, radii } = useTheme().theme;
-  const accent = state === 'correct' ? colors.success : state === 'wrong' ? colors.destructive : colors.primary;
-  const tint = state === 'correct' ? colors.successLight : colors.primaryLight;
+  const accent = state === 'correct' ? colors.success : state === 'wrong' ? colors.destructive : colors.brand;
+  const tint = state === 'correct' ? colors.successLight : colors.brandLight;
   const on = chosen || !!state;
 
   return (

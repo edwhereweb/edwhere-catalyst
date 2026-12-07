@@ -5,6 +5,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Lab, LabDifficulty } from '@/types/gamification';
+import { Illustration } from '@/components/ui/Illustration';
+import { accentFor, accents } from '@/theme/themes';
 
 const difficultyVariant = {
   easy: 'success',
@@ -48,8 +50,9 @@ export function LabCard({ lab, onPress, style }: Props) {
     >
       <View
         style={{
-          height: 104,
-          backgroundColor: colors.hero,
+          minHeight: 128,
+          gap: spacing.sm,
+          backgroundColor: accents[accentFor(lab.field)],
           padding: spacing.md,
           justifyContent: 'space-between',
           overflow: 'hidden',
@@ -68,7 +71,7 @@ export function LabCard({ lab, onPress, style }: Props) {
             opacity: 0.06,
           }}
         />
-        <View style={{ alignItems: 'flex-end' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
           <View
             style={{
               flexDirection: 'row',
@@ -85,18 +88,19 @@ export function LabCard({ lab, onPress, style }: Props) {
               {lab.points} pts
             </Text>
           </View>
+          <Illustration icon="terminal-outline" accent={accentFor(lab.field)} size={72} />
         </View>
-        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           <View
             style={{
               paddingHorizontal: spacing.sm + 4,
               paddingVertical: spacing.xs,
               borderRadius: radii.full,
-              backgroundColor: colors.primary,
+              backgroundColor: colors.heroForeground,
               justifyContent: 'center',
             }}
           >
-            <Text variant="label" color={colors.primaryForeground}>
+            <Text variant="label" color={colors.onHighlight}>
               {lab.field}
             </Text>
           </View>

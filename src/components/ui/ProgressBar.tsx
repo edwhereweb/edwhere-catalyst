@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, StyleProp, ViewStyle } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, View, StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface Props {
@@ -11,6 +11,12 @@ interface Props {
 export function ProgressBar({ value, color, style }: Props) {
   const { theme } = useTheme();
   const percent = Math.min(100, Math.max(0, value));
+  const fill = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    // Width cannot use the native driver.
+    Animated.timing(fill, { toValue: percent, duration: 700, useNativeDriver: false }).start();
+  }, [fill, percent]);
 
   return (
     <View
@@ -26,12 +32,12 @@ export function ProgressBar({ value, color, style }: Props) {
         style,
       ]}
     >
-      <View
+      <Animated.View
         style={{
-          width: `${percent}%`,
+          width: fill.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }),
           height: '100%',
           borderRadius: theme.radii.full,
-          backgroundColor: color ?? theme.colors.primary,
+          backgroundColor: color ?? theme.colors.brand,
         }}
       />
     </View>

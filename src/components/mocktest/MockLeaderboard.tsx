@@ -8,7 +8,7 @@ import type { MockLeaderboardEntry } from '@/types/mockTest';
 
 function Row({ entry }: { entry: MockLeaderboardEntry }) {
   const { colors, spacing } = useTheme().theme;
-  const color = entry.isCurrentUser ? colors.primary : colors.foreground;
+  const color = entry.isCurrentUser ? colors.brand : colors.foreground;
   return (
     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
       <Text variant="small" color={color} style={{ width: 32 }}>

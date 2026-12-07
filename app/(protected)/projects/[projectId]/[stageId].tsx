@@ -14,6 +14,7 @@ import { EDITABLE, STATE_BADGE } from '@/components/projects/stageState';
 import { useGetProjectQuery, useSaveProjectStageMutation } from '@/store/api/projectsApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { ProjectAttachment } from '@/types/projects';
+import { Banner } from '@/components/ui/Banner';
 
 const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
@@ -94,6 +95,14 @@ export default function ProjectStageScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title={stage ? `Stage ${stage.order}` : 'Stage'} showBack />
+      {stage ? (
+        <Banner
+          accent="teal"
+          icon={stage.inputType === 'text' ? 'create-outline' : 'cloud-upload-outline'}
+          title={stage.inputType === 'text' ? 'Show your thinking' : 'Show your work'}
+          message="Clear evidence makes a strong submission."
+        />
+      ) : null}
       <QueryState
         isLoading={isLoading}
         isError={isError || !stage}

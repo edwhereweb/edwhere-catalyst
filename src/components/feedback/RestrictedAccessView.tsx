@@ -1,11 +1,11 @@
 import React from 'react';
-import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Text } from '../ui/Text';
 import { useRouter } from 'expo-router';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
+import { Illustration } from '@/components/ui/Illustration';
 
 /**
  * Shown when a student navigates to the Placement module but does not have
@@ -34,20 +34,7 @@ export function RestrictedAccessView() {
           maxWidth: 360,
         }}
       >
-        {/* Lock illustration */}
-        <View
-          style={{
-            width: 80,
-            height: 80,
-            borderRadius: theme.radii.full,
-            backgroundColor: colors.primaryLight,
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: spacing.sm,
-          }}
-        >
-          <Ionicons name="lock-closed" size={36} color={colors.primary} />
-        </View>
+        <Illustration icon="lock-closed-outline" mark="close" size={160} />
 
         <Text
           variant="h3"
@@ -72,8 +59,6 @@ export function RestrictedAccessView() {
             padding: spacing.md,
             backgroundColor: colors.infoLight,
             borderRadius: theme.radii.lg,
-            borderLeftWidth: 4,
-            borderLeftColor: colors.info,
             width: '100%',
           }}
         >

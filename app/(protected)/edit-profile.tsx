@@ -11,6 +11,7 @@ import { QueryState } from '@/components/feedback/QueryState';
 import { useGetProfileQuery, useUpdateProfileMutation } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { UserProfile } from '@/types/gamification';
+import { Banner } from '@/components/ui/Banner';
 
 function isHttpsUrl(value: string) {
   try {
@@ -76,6 +77,12 @@ export default function EditProfileScreen() {
         title="Edit Profile"
         subtitle="Personalize your professional identity"
         showBack
+      />
+      <Banner
+        accent="blue"
+        icon="person-outline"
+        title="Stand out"
+        message="A full profile gets noticed first."
       />
       <QueryState
         isLoading={isLoading}

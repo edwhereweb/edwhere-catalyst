@@ -13,6 +13,7 @@ import { useCreateLabMutation } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import { LAB_FIELDS } from '@/constants/labs';
 import type { CreateLabInput } from '@/types/gamification';
+import { Banner } from '@/components/ui/Banner';
 
 const LEVELS: { value: CreateLabInput['difficulty']; label: string }[] = [
   { value: 'beginner', label: 'Beginner' },
@@ -63,6 +64,12 @@ export default function CreateLabScreen() {
         title="Create New Lab"
         subtitle="Your lab will be reviewed before it is published."
         showBack
+      />
+      <Banner
+        accent="orange"
+        icon="sparkles-outline"
+        title="Build a lab"
+        message="Teach others and earn the Creator badge."
       />
       <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
         <Input

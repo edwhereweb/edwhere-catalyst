@@ -18,7 +18,7 @@ export function IconTile({ icon, tone = 'primary', size = 44, style }: Props) {
   const { colors } = theme;
 
   const tones: Record<IconTone, { bg: string; fg: string }> = {
-    primary: { bg: colors.primaryLight, fg: colors.primary },
+    primary: { bg: colors.brandLight, fg: colors.brand },
     violet: { bg: colors.xpLight, fg: colors.xp },
     green: { bg: colors.successLight, fg: colors.success },
     amber: { bg: colors.warningLight, fg: colors.warning },

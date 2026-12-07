@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { IconTile } from '@/components/ui/IconTile';
+import { Illustration } from '@/components/ui/Illustration';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Text } from '@/components/ui/Text';
 import { TopicRow } from './TopicRow';
@@ -31,7 +31,7 @@ export function TodayPlanCard() {
     return (
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <IconTile icon="map-outline" tone="primary" />
+          <Illustration icon="map-outline" size={64} />
           <View style={{ flex: 1 }}>
             <Text variant="h4">Placement Roadmap</Text>
             {pending ? <Badge label="Awaiting approval" variant="warning" style={{ marginTop: 4 }} /> : null}
@@ -63,7 +63,7 @@ export function TodayPlanCard() {
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <IconTile icon="today-outline" tone="primary" />
+        <Illustration icon="today-outline" size={64} />
         <View style={{ flex: 1 }}>
           <Text variant="h4" numberOfLines={1}>
             Today · Day {Math.min(plan.dayNumber, plan.totalDays)}

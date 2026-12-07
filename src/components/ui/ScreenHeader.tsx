@@ -30,6 +30,7 @@ function BellButton() {
         accessibilityLabel={unread ? 'Notifications, unread' : 'Notifications'}
         color={theme.colors.foreground}
         onPress={() => router.push('/(protected)/notifications' as any)}
+        style={{ backgroundColor: theme.colors.card, ...theme.shadows.card }}
       />
       {unread ? (
         <View
@@ -43,7 +44,7 @@ function BellButton() {
             borderRadius: 5,
             backgroundColor: theme.colors.destructive,
             borderWidth: 1.5,
-            borderColor: theme.colors.background,
+            borderColor: theme.colors.card,
           }}
         />
       ) : null}
@@ -52,7 +53,7 @@ function BellButton() {
 }
 
 /** The Edwhere logo on a white chip, so the navy swirl stays visible in dark mode too. */
-function BrandMark({ compact = false }: { compact?: boolean }) {
+function BrandMark() {
   const { theme } = useTheme();
   const { colors, spacing, radii } = theme;
 
@@ -81,14 +82,14 @@ function BrandMark({ compact = false }: { compact?: boolean }) {
           resizeMode="contain"
         />
       </View>
-      <Text variant={compact ? 'h4' : 'h3'} color={colors.foreground}>
-        Edwhere <Text variant={compact ? 'h4' : 'h3'} color={colors.primary}>Catalyst</Text>
+      <Text variant="h4" color={colors.foreground}>
+        Edwhere <Text variant="h4" color={colors.brand}>Catalyst</Text>
       </Text>
     </View>
   );
 }
 
-/** Branded top bar (logo, or back arrow, plus notifications) followed by the page title. */
+/** Tab pages: logo bar and large title. Inner pages: back button with the title beside it. */
 export function ScreenHeader({
   title,
   subtitle,
@@ -98,60 +99,52 @@ export function ScreenHeader({
   accessory,
 }: Props) {
   const { theme } = useTheme();
-  const { colors, spacing } = theme;
+  const { colors, spacing, shadows } = theme;
   const router = useRouter();
 
-  return (
-    <View style={{ paddingBottom: spacing.md }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: 56,
-        }}
-      >
-        {showBack ? (
+  const subtitleText = subtitle ? (
+    <Text variant="small" color={colors.mutedForeground} style={{ marginTop: spacing.xs }}>
+      {subtitle}
+    </Text>
+  ) : null;
+
+  if (showBack) {
+    return (
+      <View style={{ paddingBottom: spacing.md }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm + 4, minHeight: 64 }}>
           <IconButton
             icon="arrow-back"
             accessibilityLabel="Go back"
-            color={colors.primary}
+            color={colors.foreground}
             onPress={() => (router.canGoBack() ? router.back() : router.replace('/' as any))}
-            style={{ marginLeft: -spacing.sm }}
+            style={{ backgroundColor: colors.card, ...shadows.card }}
           />
-        ) : (
-          <BrandMark />
-        )}
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+          <Text variant="h4" accessibilityRole="header" numberOfLines={2} style={{ flex: 1 }}>
+            {title}
+          </Text>
           {accessory}
-          {showNotifications ? (
-            <View style={{ marginRight: -spacing.sm }}>
-              <BellButton />
-            </View>
-          ) : (
-            <View style={{ width: 44 }} />
-          )}
+          {trailing}
+        </View>
+        {subtitleText}
+      </View>
+    );
+  }
+
+  return (
+    <View style={{ paddingBottom: spacing.md }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 64 }}>
+        <BrandMark />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+          {accessory}
+          {showNotifications ? <BellButton /> : null}
         </View>
       </View>
-
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: spacing.md,
-          marginTop: spacing.sm,
-        }}
-      >
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.md }}>
         <View style={{ flex: 1 }}>
           <Text variant="h1" accessibilityRole="header">
             {title}
           </Text>
-          {subtitle ? (
-            <Text variant="small" color={colors.mutedForeground} style={{ marginTop: spacing.xs }}>
-              {subtitle}
-            </Text>
-          ) : null}
+          {subtitleText}
         </View>
         {trailing}
       </View>

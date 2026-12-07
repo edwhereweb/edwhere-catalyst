@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { CodingStatus, MockAttemptResult, MockTest } from '@/types/mockTest';
+import { Illustration } from '@/components/ui/Illustration';
 
 export const CODING_LABEL: Record<CodingStatus, string> = {
   none: 'Not attempted',
@@ -73,6 +74,7 @@ export function MockReport({
   return (
     <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
       <Card tone="hero" style={{ gap: spacing.xs }}>
+        <Illustration icon="stats-chart-outline" accent="navy" style={{ alignSelf: 'flex-end', position: 'absolute', right: spacing.md, top: spacing.sm }} />
         <Text variant="h1" color="#ffffff">
           {score}/{total}
         </Text>

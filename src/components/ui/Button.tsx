@@ -46,14 +46,14 @@ export function Button({
     secondary: { bg: colors.secondary, fg: colors.secondaryForeground },
     outline: { bg: colors.card, fg: colors.foreground, border: colors.outlineVariant },
     destructive: { bg: colors.destructive, fg: colors.destructiveForeground },
-    ghost: { bg: 'transparent', fg: colors.primary },
-    tonal: { bg: colors.infoLight, fg: colors.secondary },
-    highlight: { bg: colors.highlight, fg: colors.onHighlight },
+    ghost: { bg: 'transparent', fg: colors.brand },
+    tonal: { bg: colors.muted, fg: colors.foreground },
+    highlight: { bg: colors.heroForeground, fg: colors.onHighlight },
     onHero: { bg: 'transparent', fg: colors.heroForeground, border: colors.heroForeground + '55' },
   };
 
   const v = variantStyles[variant];
-  const height = size === 'sm' ? 44 : 54;
+  const height = size === 'sm' ? 44 : 50;
 
   return (
     <TouchableOpacity
@@ -66,7 +66,7 @@ export function Button({
       style={[
         {
           backgroundColor: v.bg,
-          borderRadius: radii.lg,
+          borderRadius: radii.md,
           borderWidth: v.border ? 1.5 : 0,
           borderColor: v.border,
           minHeight: height,

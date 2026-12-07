@@ -18,6 +18,8 @@ import { placementApi } from '@/store/api/placementApi';
 import { studyApi } from '@/store/api/studyApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatNumber } from '@/utils/format';
+import { Illustration } from '@/components/ui/Illustration';
+import { accents } from '@/theme/themes';
 
 function StatPill({ icon, value, label }: { icon: React.ComponentProps<typeof Ionicons>['name']; value: string; label: string }) {
   const { theme } = useTheme();
@@ -83,7 +85,25 @@ export default function ProfileScreen() {
         {profile ? (
           <View style={{ gap: spacing.md }}>
             <Card style={{ alignItems: 'center', gap: spacing.md }}>
-              <Avatar name={profile.name} size={96} highlighted />
+              <View
+                style={{
+                  alignSelf: 'stretch',
+                  alignItems: 'flex-end',
+                  height: 112,
+                  marginTop: -spacing.screen,
+                  marginHorizontal: -spacing.screen,
+                  paddingHorizontal: spacing.md,
+                  backgroundColor: accents.red,
+                }}
+              >
+                <Illustration icon="trophy-outline" />
+              </View>
+              <Avatar
+                name={profile.name}
+                size={96}
+                highlighted
+                style={{ marginTop: -spacing['3xl'], borderWidth: 4, borderColor: colors.card }}
+              />
               <View style={{ alignItems: 'center', gap: spacing.xs }}>
                 <Text variant="h2" style={{ textAlign: 'center' }}>
                   {profile.name}

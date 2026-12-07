@@ -59,7 +59,7 @@ export default function CareerMatchScreen() {
         >
           <Text
             variant="body"
-            color={colors.primary}
+            color={colors.brand}
             onPress={router.back}
           >
             ← Back

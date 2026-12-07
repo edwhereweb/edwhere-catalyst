@@ -15,6 +15,7 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Job } from '@/types/placement';
+import { Illustration } from '@/components/ui/Illustration';
 
 export default function JobsScreen() {
   const { theme } = useTheme();
@@ -39,18 +40,21 @@ export default function JobsScreen() {
           <RefreshControl
             refreshing={isFetching && !isLoading}
             onRefresh={refetch}
-            tintColor={colors.primary}
+            tintColor={colors.brand}
           />
         }
         ListHeaderComponent={
           jobs?.length ? (
-            <Card tone="hero" style={{ gap: spacing.xs }}>
-              <Text variant="label" color={colors.heroMuted}>
-                Recommended for you
-              </Text>
-              <Text variant="h2" color={colors.heroForeground}>
-                {jobs.length} {jobs.length === 1 ? 'new opportunity' : 'new opportunities'}
-              </Text>
+            <Card tone="hero" accent="blue" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              <View style={{ flex: 1, gap: spacing.xs }}>
+                <Text variant="label" color={colors.heroMuted}>
+                  Recommended for you
+                </Text>
+                <Text variant="h2" color={colors.heroForeground}>
+                  {jobs.length} {jobs.length === 1 ? 'new opportunity' : 'new opportunities'}
+                </Text>
+              </View>
+              <Illustration icon="briefcase-outline" accent="blue" size={88} />
             </Card>
           ) : null
         }

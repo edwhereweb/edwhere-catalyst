@@ -20,6 +20,7 @@ import { useGetDashboardQuery, useGetLeaderboardQuery } from '@/store/api/gamifi
 import { useGetPlacementProfileQuery } from '@/store/api/placementApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatNumber } from '@/utils/format';
+import { Illustration } from '@/components/ui/Illustration';
 
 function StreakPill({ days }: { days: number }) {
   const { theme } = useTheme();
@@ -99,7 +100,7 @@ export default function DashboardScreen() {
             <Text variant="h3" style={{ marginTop: spacing.sm }}>This week</Text>
             <View style={{ flexDirection: 'row', gap: spacing.md }}>
               {[
-                { label: 'Applications', done: data.weeklyApplications.done, target: data.weeklyApplications.target, unit: '', color: colors.primary },
+                { label: 'Applications', done: data.weeklyApplications.done, target: data.weeklyApplications.target, unit: '', color: colors.brand },
                 { label: 'Skill hours', done: data.skillHours.done, target: data.skillHours.target, unit: 'h', color: colors.xp },
               ].map((m) => {
                 const p = pace(m.done, m.target);
@@ -171,7 +172,7 @@ export default function DashboardScreen() {
             <Card tone="tinted" style={{ gap: spacing.md }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                  <Ionicons name="list" size={22} color={colors.primary} />
+                  <Ionicons name="list" size={22} color={colors.brand} />
                   <Text variant="h3">Career Setup</Text>
                 </View>
                 <TouchableOpacity
@@ -179,7 +180,7 @@ export default function DashboardScreen() {
                   onPress={() => router.push('/(protected)/tasks' as any)}
                   hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 >
-                  <Text variant="label" color={colors.primary}>
+                  <Text variant="label" color={colors.brand}>
                     View Tasks
                   </Text>
                 </TouchableOpacity>
@@ -223,7 +224,8 @@ export default function DashboardScreen() {
             </Card>
 
             {data.event ? (
-              <Card tone="hero" style={{ gap: spacing.xs }}>
+              <Card tone="hero" accent="red" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <View style={{ flex: 1, gap: spacing.xs }}>
                 <Badge label="New event" variant="secondary" />
                 <Text variant="h3" color={colors.heroForeground} style={{ marginTop: spacing.sm }}>
                   {data.event.title}
@@ -231,6 +233,8 @@ export default function DashboardScreen() {
                 <Text variant="small" color={colors.heroMuted}>
                   {data.event.description}
                 </Text>
+                </View>
+                <Illustration icon="people-outline" size={88} />
               </Card>
             ) : null}
           </View>

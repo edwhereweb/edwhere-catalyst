@@ -10,6 +10,7 @@ import { QueryState } from '@/components/feedback/QueryState';
 import { TopicRow } from '@/components/study/TopicRow';
 import { useGetStudyRoadmapQuery } from '@/store/api/studyApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 export default function RoadmapScreen() {
   const { theme } = useTheme();
@@ -20,6 +21,14 @@ export default function RoadmapScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Roadmap" subtitle={data?.track.title} showBack />
+      {data ? (
+        <Banner
+          accent="red"
+          icon="map-outline"
+          title={`${data.modules.flatMap((m) => m.topics).filter((t) => t.done).length} topics done`}
+          message={`Out of ${data.modules.flatMap((m) => m.topics).length} on your roadmap.`}
+        />
+      ) : null}
       <QueryState
         isLoading={isLoading}
         isError={isError}

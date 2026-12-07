@@ -13,6 +13,7 @@ import { EmptyState } from '@/components/feedback/EmptyState';
 import { QueryState } from '@/components/feedback/QueryState';
 import { useGetStudyTracksQuery, useRequestStudyPlanMutation } from '@/store/api/studyApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 const PRESETS = [30, 60, 90, 120];
 const MIN_DAYS = 7;
@@ -44,6 +45,12 @@ export default function StartPlanScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Plan your prep" subtitle="Pick a track and how long you have. Your instructor approves it before you start." showBack />
+      <Banner
+        accent="violet"
+        icon="map-outline"
+        title="Your roadmap"
+        message="A day-by-day plan towards your first job."
+      />
       <QueryState
         isLoading={isLoading}
         isError={isError}
@@ -68,8 +75,8 @@ export default function StartPlanScreen() {
                     style={{
                       gap: spacing.xs,
                       borderWidth: 2,
-                      borderColor: selected?.id === track.id ? colors.primary : 'transparent',
-                      backgroundColor: selected?.id === track.id ? colors.primaryLight : colors.card,
+                      borderColor: selected?.id === track.id ? colors.brand : 'transparent',
+                      backgroundColor: selected?.id === track.id ? colors.brandLight : colors.card,
                     }}
                   >
                     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
@@ -77,7 +84,7 @@ export default function StartPlanScreen() {
                       <Ionicons
                         name={selected?.id === track.id ? 'checkmark-circle' : 'ellipse-outline'}
                         size={24}
-                        color={selected?.id === track.id ? colors.primary : colors.outlineVariant}
+                        color={selected?.id === track.id ? colors.brand : colors.outlineVariant}
                       />
                     </View>
                     <Text variant="small" color={colors.mutedForeground}>

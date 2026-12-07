@@ -40,7 +40,7 @@ export default function WeeklyTasksScreen() {
       >
         {data ? (
           <View style={{ gap: spacing.md }}>
-            <Card tone="hero" style={{ gap: spacing.md }}>
+            <Card tone="hero" accent="violet" style={{ gap: spacing.md }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <View style={{ flex: 1, gap: spacing.xs }}>
                   <Text variant="label" color={colors.heroMuted}>
@@ -81,7 +81,7 @@ export default function WeeklyTasksScreen() {
               <Text variant="small" color={colors.mutedForeground}>
                 Completed
               </Text>
-              <Text variant="h2" color={colors.primary}>
+              <Text variant="h2" color={colors.brand}>
                 {completed}
                 <Text variant="body" color={colors.mutedForeground}>
                   {' '}

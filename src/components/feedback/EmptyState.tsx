@@ -3,10 +3,11 @@ import { View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Text } from '../ui/Text';
 import { Button } from '../ui/Button';
-import { IconTile } from '../ui/IconTile';
+import { IconName, Illustration } from '../ui/Illustration';
 
 interface Props {
   title?: string;
+  icon?: IconName;
   message?: string;
   actionLabel?: string;
   onAction?: () => void;
@@ -14,6 +15,7 @@ interface Props {
 
 export function EmptyState({
   title = 'Nothing here yet',
+  icon = 'file-tray-outline',
   message,
   actionLabel,
   onAction,
@@ -29,7 +31,7 @@ export function EmptyState({
         gap: theme.spacing.sm,
       }}
     >
-      <IconTile icon="file-tray-outline" tone="neutral" size={64} />
+      <Illustration icon={icon} accent="blue" size={160} />
       <Text variant="h4" color={theme.colors.foreground} style={{ textAlign: 'center' }}>
         {title}
       </Text>

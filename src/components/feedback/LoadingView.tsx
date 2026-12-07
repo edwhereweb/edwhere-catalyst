@@ -11,7 +11,7 @@ export function LoadingView({ message }: Props) {
   const { theme } = useTheme();
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: theme.spacing.sm }}>
-      <ActivityIndicator color={theme.colors.primary} size="large" />
+      <ActivityIndicator color={theme.colors.brand} size="large" />
       {message ? (
         <Text variant="small" color={theme.colors.mutedForeground}>
           {message}

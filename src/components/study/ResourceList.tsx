@@ -73,7 +73,7 @@ export function ResourceList({ resources: all }: { resources: Resource[] }) {
               <Ionicons
                 name={id ? (open ? 'close-circle-outline' : 'play-circle') : r.kind === 'video' ? 'logo-youtube' : 'document-text-outline'}
                 size={28}
-                color={colors.primary}
+                color={colors.brand}
               />
               <View style={{ flex: 1 }}>
                 <Text variant="body">{r.title}</Text>

@@ -10,6 +10,9 @@ import { QueryState } from '@/components/feedback/QueryState';
 import { useGetProjectsQuery } from '@/store/api/projectsApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { ProjectSummary } from '@/types/projects';
+import { Illustration } from '@/components/ui/Illustration';
+import { Banner } from '@/components/ui/Banner';
+import { accentFor, accents } from '@/theme/themes';
 
 const difficultyVariant = { easy: 'success', medium: 'warning', hard: 'destructive' } as const;
 
@@ -26,6 +29,16 @@ function ProjectCard({ project, onPress }: { project: ProjectSummary; onPress: (
       onPress={onPress}
     >
       <Card style={{ gap: spacing.sm }}>
+        <View
+          style={{
+            alignItems: 'center',
+            padding: spacing.xs,
+            borderRadius: theme.radii.lg,
+            backgroundColor: accents[accentFor(project.field)],
+          }}
+        >
+          <Illustration icon="code-slash-outline" accent={accentFor(project.field)} size={88} />
+        </View>
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
           <Badge label={project.field} variant="info" uppercase={false} />
           <Badge label={project.difficulty} variant={difficultyVariant[project.difficulty]} />
@@ -70,8 +83,18 @@ export function ProjectsList() {
           <RefreshControl
             refreshing={isFetching && !isLoading}
             onRefresh={refetch}
-            tintColor={theme.colors.primary}
+            tintColor={theme.colors.brand}
           />
+        }
+        ListHeaderComponent={
+          data?.length ? (
+            <Banner
+              accent="violet"
+              icon="code-slash-outline"
+              title="Build real things"
+              message="Finish stages, collect points, show recruiters."
+            />
+          ) : null
         }
         ListEmptyComponent={
           <EmptyState title="No projects yet" message="Your instructor has not published a project." />

@@ -10,6 +10,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Text } from '@/components/ui/Text';
 import { useLogApplicationMutation } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 const ROLES = ['DevOps', 'SOC Analyst', 'Pen-Tester', 'IT Support'];
 const TYPES = ['Full-time', 'Contract', 'Internship', 'Part-time'];
@@ -75,6 +76,12 @@ export default function LogApplicationScreen() {
           title="Log Application"
           subtitle="Every logged application is a step closer to your dream role."
           showBack
+        />
+        <Banner
+          accent="red"
+          icon="rocket-outline"
+          title="Every one counts"
+          message="Log it now and track it until you hear back."
         />
         <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
           <Input

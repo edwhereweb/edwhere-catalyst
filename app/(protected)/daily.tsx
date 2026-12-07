@@ -14,6 +14,7 @@ import { EmptyState } from '@/components/feedback/EmptyState';
 import { QueryState } from '@/components/feedback/QueryState';
 import { useGetDailyQuery, useSubmitDailyMutation } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 export default function DailyScreen() {
   usePreventScreenCapture('daily');
@@ -31,6 +32,14 @@ export default function DailyScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Daily 5" subtitle="Three quick questions. Keep your streak alive." showBack />
+      {data && !data.done && !result ? (
+        <Banner
+          accent="orange"
+          icon="flash-outline"
+          title="Keep the flame"
+          message="A couple of minutes keeps your streak alive."
+        />
+      ) : null}
       <QueryState isLoading={isLoading} isError={isError || !data} onRetry={refetch} errorMessage="Could not load today's questions.">
         {data?.done ? (
           <Card style={{ alignItems: 'center', gap: spacing.sm }}>
@@ -46,7 +55,7 @@ export default function DailyScreen() {
         ) : data ? (
           <View style={{ gap: spacing.md }}>
             {result ? (
-              <Card tone="hero" style={{ gap: spacing.xs }}>
+              <Card tone="hero" accent="orange" style={{ gap: spacing.xs }}>
                 <Text variant="h2" color={colors.heroForeground}>
                   {result.score}/{result.total} correct
                 </Text>

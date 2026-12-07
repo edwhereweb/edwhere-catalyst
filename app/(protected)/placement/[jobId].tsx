@@ -16,6 +16,7 @@ import { ProgressRing } from '@/components/ui/ProgressRing';
 import { LoadingView } from '@/components/feedback/LoadingView';
 import { ErrorState } from '@/components/feedback/ErrorState';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -67,6 +68,12 @@ export default function JobDetailScreen() {
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         <Screen scroll padded>
           <ScreenHeader title={job.title} subtitle={`${job.company} · ${job.location}`} showBack />
+          <Banner
+            accent="blue"
+            icon="briefcase-outline"
+            title={job.careerMatchPercent != null && job.careerMatchPercent >= 60 ? 'Great match' : 'New opportunity'}
+            message={job.careerMatchPercent != null ? `Your profile matches ${job.careerMatchPercent}% of requirements.` : 'Read the details, then apply.'}
+          />
           <View style={{ gap: spacing.md, paddingBottom: 96 }}>
             {job.tags.length ? (
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -97,7 +104,7 @@ export default function JobDetailScreen() {
                     </Text>
                     {job.responsibilities.map((r, i) => (
                       <View key={i} style={{ flexDirection: 'row', gap: spacing.sm }}>
-                        <Ionicons name="checkmark-circle-outline" size={20} color={colors.primary} />
+                        <Ionicons name="checkmark-circle-outline" size={20} color={colors.brand} />
                         <Text variant="small" color={colors.mutedForeground} style={{ flex: 1 }}>
                           {r}
                         </Text>
@@ -164,7 +171,7 @@ export default function JobDetailScreen() {
               </View>
               {job.careerMatchPercent != null ? (
                 <ProgressRing value={job.careerMatchPercent} size={72} stroke={8}>
-                  <Text variant="label" color={colors.primary} style={{ letterSpacing: 0 }}>
+                  <Text variant="label" color={colors.brand} style={{ letterSpacing: 0 }}>
                     {job.careerMatchPercent}%
                   </Text>
                 </ProgressRing>

@@ -17,6 +17,7 @@ import {
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatRelativeTime } from '@/utils/format';
 import type { AppNotification, NotificationCategory } from '@/types/gamification';
+import { Banner } from '@/components/ui/Banner';
 
 type Filter = 'all' | NotificationCategory;
 type IconName = React.ComponentProps<typeof IconTile>['icon'];
@@ -64,6 +65,14 @@ export default function NotificationsScreen() {
           ) : undefined
         }
       />
+      {hasUnread ? (
+        <Banner
+          accent="pink"
+          icon="notifications-outline"
+          title={`${(data ?? []).filter((n) => !n.read).length} unread`}
+          message="Alerts, achievements and squad updates."
+        />
+      ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.md }}>
         {FILTERS.map((item) => (
           <Chip
@@ -118,7 +127,7 @@ export default function NotificationsScreen() {
                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                         style={{ alignSelf: 'flex-start' }}
                       >
-                        <Text variant="button" color={colors.primary}>
+                        <Text variant="button" color={colors.brand}>
                           {item.actionLabel}
                         </Text>
                       </TouchableOpacity>

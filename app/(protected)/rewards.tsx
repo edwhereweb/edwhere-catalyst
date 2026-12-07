@@ -30,7 +30,7 @@ export default function RewardsScreen() {
       >
         {data ? (
           <View style={{ gap: spacing.md }}>
-            <Card tone="hero" style={{ gap: spacing.md }}>
+            <Card tone="hero" accent="orange" style={{ gap: spacing.md }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                 <View
                   style={{
@@ -96,7 +96,7 @@ export default function RewardsScreen() {
                 WEEKLY COMPLETION
               </Text>
               <ProgressRing value={data.weeklyCompletionPercent} size={140} stroke={14}>
-                <Text variant="h2" color={colors.primary}>
+                <Text variant="h2" color={colors.brand}>
                   {data.weeklyCompletionPercent}%
                 </Text>
                 <Text variant="label" color={colors.mutedForeground}>
@@ -125,13 +125,13 @@ export default function RewardsScreen() {
                         borderRadius: radii.full,
                         alignItems: 'center',
                         justifyContent: 'center',
-                        backgroundColor: badge.unlocked ? colors.primaryLight : colors.surfaceContainer,
+                        backgroundColor: badge.unlocked ? colors.brandLight : colors.surfaceContainer,
                       }}
                     >
                       <Ionicons
                         name={badge.unlocked ? 'shield-checkmark' : 'lock-closed'}
                         size={34}
-                        color={badge.unlocked ? colors.primary : colors.mutedForeground}
+                        color={badge.unlocked ? colors.brand : colors.mutedForeground}
                       />
                     </View>
                     <Text variant="label" style={{ textAlign: 'center' }} numberOfLines={2}>

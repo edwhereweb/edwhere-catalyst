@@ -19,6 +19,7 @@ import {
 } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatNumber } from '@/utils/format';
+import { Banner } from '@/components/ui/Banner';
 
 const serverMessage = (error: unknown) =>
   (error as { data?: { error?: { message?: string } } } | undefined)?.data?.error?.message;
@@ -33,6 +34,7 @@ function JoinOrCreate() {
 
   return (
     <View style={{ gap: spacing.md }}>
+      <Banner accent="pink" icon="people-outline" title="Better together" message="Up to 5 friends, one shared streak." style={{ marginBottom: 0 }} />
       <Text variant="body" color={colors.mutedForeground}>
         Study with up to 5 friends. Everyone shares one streak, so you keep each other going.
       </Text>
@@ -130,7 +132,7 @@ export default function SquadScreen() {
           <JoinOrCreate />
         ) : (
           <View style={{ gap: spacing.md }}>
-            <Card tone="hero" style={{ gap: spacing.md }}>
+            <Card tone="hero" accent="pink" style={{ gap: spacing.md }}>
               <Text variant="h3" color={colors.heroForeground}>
                 {squad.name}
               </Text>
@@ -211,7 +213,7 @@ export default function SquadScreen() {
                       </View>
                     </View>
                     <View style={{ alignItems: 'flex-end' }}>
-                      <Text variant="button" color={colors.primary}>
+                      <Text variant="button" color={colors.brand}>
                         {formatNumber(member.weekPoints)}
                       </Text>
                       <Text variant="label" color={colors.mutedForeground}>

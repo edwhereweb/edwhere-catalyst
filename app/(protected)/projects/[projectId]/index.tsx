@@ -12,6 +12,7 @@ import { QueryState } from '@/components/feedback/QueryState';
 import { STATE_BADGE } from '@/components/projects/stageState';
 import { useGetProjectQuery } from '@/store/api/projectsApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 export default function ProjectDetailScreen() {
   const { projectId } = useLocalSearchParams<{ projectId: string }>();
@@ -23,6 +24,14 @@ export default function ProjectDetailScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Project" showBack />
+      {project ? (
+        <Banner
+          accent="blue"
+          icon="shield-outline"
+          title={`${project.approvedCount} of ${project.stages.length} stages`}
+          message="Each approval opens the next one."
+        />
+      ) : null}
       <QueryState
         isLoading={isLoading}
         isError={isError || !project}

@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useTheme } from '@/theme/ThemeProvider';
 import { LAB_FIELDS, LAB_JOB_ROLES } from '@/constants/labs';
 import type { LabDifficulty, LabFilters } from '@/types/gamification';
+import { Banner } from '@/components/ui/Banner';
 
 const DIFFICULTIES: LabDifficulty[] = ['easy', 'medium', 'hard'];
 const HOURS_STEPS = [5, 10, 15, 20];
@@ -40,6 +41,12 @@ export default function LabsFilterScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Labs Filter" showBack showNotifications={false} />
+      <Banner
+        accent="violet"
+        icon="search-outline"
+        title="Find your lab"
+        message="Pick the time you have and the role you want."
+      />
       <View style={{ gap: spacing.lg, paddingBottom: spacing.xl }}>
         <View style={{ gap: spacing.sm }}>
           <Text variant="h4">Duration (up to {draft.maxHours} hrs)</Text>

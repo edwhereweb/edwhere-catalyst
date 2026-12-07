@@ -22,6 +22,7 @@ import type {
   MockSection,
   MockTest,
 } from '@/types/mockTest';
+import { Banner } from '@/components/ui/Banner';
 
 type Phase = { kind: 'intro' } | { kind: 'section'; index: number } | { kind: 'coding' } | { kind: 'report' };
 
@@ -75,6 +76,7 @@ function Intro({ test, onStart }: { test: MockTest; onStart: () => void }) {
   const { colors, spacing } = useTheme().theme;
   return (
     <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
+      <Banner accent="red" icon="rocket-outline" title="Ready?" message="Find a quiet spot before you start." style={{ marginBottom: 0 }} />
       <Card style={{ gap: spacing.sm }}>
         <Text variant="h4">How this test works</Text>
         {test.sections.map((s, i) => (
@@ -180,7 +182,7 @@ function SectionRunner({
                 justifyContent: 'center',
                 borderWidth: 1.5,
                 borderColor: current ? colors.primary : flags[i] ? colors.warning : colors.outlineVariant,
-                backgroundColor: done ? colors.primaryLight : colors.card,
+                backgroundColor: done ? colors.brandLight : colors.card,
               }}
             >
               <Text variant="label">{i + 1}</Text>

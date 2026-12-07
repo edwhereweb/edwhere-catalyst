@@ -25,7 +25,7 @@ export function ReadinessCard({ readiness }: { readiness: Dashboard['readiness']
   const next = readiness.next;
 
   return (
-    <Card tone="hero" style={{ gap: spacing.md }}>
+    <Card tone="hero" accent="red" style={{ gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1, gap: spacing.xs }}>
           <Text variant="label" color={colors.heroMuted}>

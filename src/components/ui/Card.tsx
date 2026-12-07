@@ -1,23 +1,26 @@
 import React from 'react';
 import { View, StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Accent, accents } from '@/theme/themes';
 
 type Tone = 'default' | 'tinted' | 'hero';
 
 interface Props {
   children: React.ReactNode;
-  /** default: white card. tinted: soft blue panel. hero: dark slate feature card. */
+  /** default: white card. tinted: soft panel. hero: solid colour feature card. */
   tone?: Tone;
+  /** Colour of a hero card. */
+  accent?: Accent;
   style?: StyleProp<ViewStyle>;
 }
 
-export function Card({ children, tone = 'default', style }: Props) {
+export function Card({ children, tone = 'default', accent, style }: Props) {
   const { theme } = useTheme();
   const { colors, radii, shadows, spacing } = theme;
 
   const toneStyle: ViewStyle =
     tone === 'hero'
-      ? { backgroundColor: colors.hero, borderWidth: 0 }
+      ? { backgroundColor: accent ? accents[accent] : colors.hero, borderWidth: 0 }
       : tone === 'tinted'
         ? {
             backgroundColor: colors.surfaceContainerLow,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
+import { accentFor, accents } from '@/theme/themes';
 import { initials } from '@/utils/format';
 import { Text } from './Text';
 
@@ -16,9 +17,7 @@ export function Avatar({ name, size = 40, highlighted = false, style }: Props) {
   const { colors } = theme;
 
   // The same name always gets the same colour, so people are recognisable at a glance.
-  const palette = [colors.primary, colors.secondary, colors.success, colors.streak, colors.badge];
-  const hash = Array.from(name).reduce((n, ch) => n + ch.charCodeAt(0), 0);
-  const background = highlighted ? colors.primary : palette[hash % palette.length];
+  const background = highlighted ? accents.red : accents[accentFor(name)];
 
   return (
     <View

@@ -69,6 +69,7 @@ export default function LabsScreen() {
             style={{
               flexDirection: 'row',
               gap: spacing.sm,
+              marginTop: spacing.md,
               marginBottom: spacing.md,
             }}
           >
@@ -113,7 +114,7 @@ export default function LabsScreen() {
                   <RefreshControl
                     refreshing={isFetching && !isLoading}
                     onRefresh={refetch}
-                    tintColor={colors.primary}
+                    tintColor={colors.brand}
                   />
                 }
                 ListEmptyComponent={

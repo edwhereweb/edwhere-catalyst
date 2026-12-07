@@ -11,6 +11,8 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Text } from '@/components/ui/Text';
 import { useGetMockTestsQuery } from '@/store/api/mockTestApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
+import { IconTile } from '@/components/ui/IconTile';
 
 export default function MockTestsScreen() {
   const { theme } = useTheme();
@@ -21,6 +23,12 @@ export default function MockTestsScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Mock Tests" subtitle="Practise a company's real test pattern" showBack />
+      <Banner
+        accent="navy"
+        icon="timer-outline"
+        title="Test day practice"
+        message="Real company patterns, real timers."
+      />
       <QueryState
         isLoading={isLoading}
         isError={isError}
@@ -31,10 +39,15 @@ export default function MockTestsScreen() {
           <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
             {data.map((test) => (
               <Card key={test.id} style={{ gap: spacing.sm }}>
-                <Text variant="h4">{test.title}</Text>
-                <Text variant="small" color={colors.mutedForeground}>
-                  {test.description}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                  <IconTile icon="code-slash-outline" tone="violet" size={48} />
+                  <View style={{ flex: 1 }}>
+                    <Text variant="h4">{test.title}</Text>
+                    <Text variant="small" color={colors.mutedForeground}>
+                      {test.description}
+                    </Text>
+                  </View>
+                </View>
                 <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' }}>
                   <Badge label={`${test.mcqCount} MCQs`} uppercase={false} />
                   <Badge label={`${test.codingCount} coding`} uppercase={false} />

@@ -13,6 +13,7 @@ import { QueryState } from '@/components/feedback/QueryState';
 import { useGetLabByIdQuery, useSubmitLabProofMutation } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Lab } from '@/types/gamification';
+import { Banner } from '@/components/ui/Banner';
 
 type Status = NonNullable<Lab['submissionStatus']> | 'none';
 
@@ -47,6 +48,14 @@ export default function LabDetailsScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Lab Details" showBack />
+      {lab ? (
+        <Banner
+          accent={status === 'approved' ? 'teal' : status === 'rejected' ? 'red' : status === 'submitted' ? 'orange' : 'navy'}
+          icon={status === 'approved' ? 'trophy-outline' : status === 'submitted' ? 'time-outline' : 'shield-outline'}
+          title={status === 'approved' ? 'Lab cleared!' : status === 'rejected' ? 'One small fix' : status === 'submitted' ? 'Almost there' : lab.field}
+          message={status === 'approved' ? `+${lab.points} points added to your score.` : status === 'rejected' ? 'Update your proof and send it again.' : status === 'submitted' ? 'Your instructor is checking your proof.' : `Worth ${lab.points} points.`}
+        />
+      ) : null}
       <QueryState
         isLoading={isLoading}
         isError={isError || !lab}

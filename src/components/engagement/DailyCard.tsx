@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { IconTile } from '@/components/ui/IconTile';
+import { Illustration } from '@/components/ui/Illustration';
 import { Text } from '@/components/ui/Text';
 import { useGetDailyQuery } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -21,7 +21,7 @@ export function DailyCard() {
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <IconTile icon="flash" tone="amber" />
+        <Illustration icon="flash-outline" accent="orange" size={64} />
         <View style={{ flex: 1 }}>
           <Text variant="h4">Daily 5</Text>
           <Text variant="small" color={colors.mutedForeground}>

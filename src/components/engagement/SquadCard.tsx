@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { IconTile } from '@/components/ui/IconTile';
+import { Illustration } from '@/components/ui/Illustration';
 import { Text } from '@/components/ui/Text';
 import { useGetSquadQuery } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -22,7 +22,7 @@ export function SquadCard() {
     return (
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <IconTile icon="people" tone="violet" />
+          <Illustration icon="people-outline" accent="violet" size={64} />
           <View style={{ flex: 1 }}>
             <Text variant="h4">Study with friends</Text>
             <Text variant="small" color={colors.mutedForeground}>
@@ -38,7 +38,7 @@ export function SquadCard() {
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <IconTile icon="people" tone="violet" />
+        <Illustration icon="people-outline" accent="violet" size={64} />
         <View style={{ flex: 1 }}>
           <Text variant="h4" numberOfLines={1}>
             {squad.name}

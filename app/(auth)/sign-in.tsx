@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Image, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StatusBar, View, ViewStyle } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
 import { useOAuth, useSignIn } from '@clerk/clerk-expo';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Float, IconName, Illustration } from '@/components/ui/Illustration';
+import { accents } from '@/theme/themes';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -27,6 +30,7 @@ export default function SignInScreen() {
   const { isLoaded, signIn, setActive } = useSignIn();
   const { startOAuthFlow } = useOAuth({ strategy: 'oauth_google' });
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -90,44 +94,91 @@ export default function SignInScreen() {
 
   const isBusy = isSubmitting || isGoogleSubmitting;
 
+  const { colors, spacing, radii } = theme;
+  const chip = (icon: IconName, label: string, delay: number, position: ViewStyle) => (
+    <Float delay={delay} style={{ position: 'absolute', ...position }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.xs,
+          paddingHorizontal: spacing.sm + 4,
+          paddingVertical: spacing.sm,
+          borderRadius: radii.full,
+          backgroundColor: colors.heroForeground,
+        }}
+      >
+        <Ionicons name={icon} size={15} color={accents.red} />
+        <Text variant="label" color={colors.onHighlight}>
+          {label}
+        </Text>
+      </View>
+    </Float>
+  );
+
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={{ flex: 1, backgroundColor: theme.colors.background }}
+      style={{ flex: 1, backgroundColor: accents.red }}
     >
-      <Screen scroll padded>
-        <View style={{ alignItems: 'center', gap: theme.spacing.md, paddingTop: theme.spacing['2xl'] }}>
-          <View
-            style={{
-              width: 96,
-              height: 96,
-              borderRadius: theme.radii['2xl'],
-              backgroundColor: '#ffffff',
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderWidth: 1,
-              borderColor: theme.colors.outlineVariant,
-              ...theme.shadows.card,
-            }}
-          >
-            <Image
-              accessibilityLabel="Edwhere logo"
-              source={require('../../assets/logo.png')}
-              style={{ width: 72, height: 72 }}
-              resizeMode="contain"
-            />
-          </View>
-          <View style={{ alignItems: 'center', gap: theme.spacing.xs }}>
-            <Text variant="h1" accessibilityRole="header" style={{ textAlign: 'center' }}>
-              Edwhere <Text variant="h1" color={theme.colors.primary}>Catalyst</Text>
+      <StatusBar barStyle="light-content" backgroundColor={accents.red} />
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={{ padding: spacing.lg, paddingTop: insets.top + spacing.md, paddingBottom: spacing['2xl'], gap: spacing.sm }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <View
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: radii.md,
+                backgroundColor: colors.heroForeground,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Image
+                accessibilityLabel="Edwhere logo"
+                source={require('../../assets/logo.png')}
+                style={{ width: 32, height: 32 }}
+                resizeMode="contain"
+              />
+            </View>
+            <Text variant="h4" color={colors.heroForeground}>
+              Edwhere Catalyst
             </Text>
-            <Text variant="body" color={theme.colors.mutedForeground} style={{ textAlign: 'center' }}>
+          </View>
+          <View style={{ height: 180, alignItems: 'center', justifyContent: 'center' }}>
+            <Illustration icon="briefcase-outline" size={160} />
+            {chip('code-slash', 'Labs', 400, { left: 0, top: 32 })}
+            {chip('trophy', 'Rewards', 900, { right: 0, top: 20 })}
+            {chip('flame', 'Streaks', 0, { right: spacing.sm, bottom: 16 })}
+          </View>
+          <Text variant="h1" accessibilityRole="header" color={colors.heroForeground}>
+            {'Learn. Practise.\nGet placed.'}
+          </Text>
+        </View>
+
+        <View
+          style={{
+            flexGrow: 1,
+            gap: spacing.md,
+            marginTop: -spacing.lg,
+            padding: spacing.lg,
+            paddingBottom: spacing.xl + insets.bottom,
+            borderTopLeftRadius: radii['2xl'],
+            borderTopRightRadius: radii['2xl'],
+            backgroundColor: colors.card,
+          }}
+        >
+          <View>
+            <Text variant="h3">Welcome back</Text>
+            <Text variant="small" color={colors.mutedForeground}>
               Sign in with your Edwhere account to continue.
             </Text>
           </View>
-        </View>
-
-        <View style={{ gap: theme.spacing.md, marginTop: theme.spacing.xl }}>
           <Button
             disabled={!isLoaded || isBusy}
             label="Continue with Google"
@@ -177,7 +228,7 @@ export default function SignInScreen() {
             onPress={handleSignIn}
           />
         </View>
-      </Screen>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

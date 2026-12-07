@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { IconTile } from '@/components/ui/IconTile';
+import { Illustration } from '@/components/ui/Illustration';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -16,7 +16,7 @@ export function MockTestCard() {
   return (
     <Card style={{ gap: spacing.md }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <IconTile icon="timer-outline" tone="primary" />
+        <Illustration icon="timer-outline" accent="blue" size={64} />
         <View style={{ flex: 1 }}>
           <Text variant="h4">Company Mock Tests</Text>
           <Text variant="small" color={colors.mutedForeground}>

@@ -28,7 +28,7 @@ export function ProgressRing({
   const { theme } = useTheme();
   const percent = Math.min(100, Math.max(0, value));
   const filled = Math.round((percent / 100) * SEGMENTS);
-  const fill = color ?? theme.colors.primary;
+  const fill = color ?? theme.colors.brand;
   const track = trackColor ?? theme.colors.surfaceContainerHigh;
   const radius = size / 2;
 

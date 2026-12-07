@@ -14,6 +14,8 @@ import { ErrorState } from '@/components/feedback/ErrorState';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { JobApplication } from '@/types/placement';
+import { accentFor, accents } from '@/theme/themes';
+import { Banner } from '@/components/ui/Banner';
 
 export default function ApplicationsScreen() {
   const { theme } = useTheme();
@@ -56,6 +58,15 @@ export default function ApplicationsScreen() {
           keyExtractor={(a) => a.id}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ gap: spacing.md, paddingBottom: spacing.xl }}
+          ListHeaderComponent={
+            <Banner
+              accent="blue"
+              icon="briefcase-outline"
+              title={`${applications.length} ${applications.length === 1 ? 'application' : 'applications'}`}
+              message="Keep going, every one brings you closer."
+              style={{ marginBottom: 0 }}
+            />
+          }
           renderItem={({ item }) => <ApplicationCard application={item} />}
         />
       )}
@@ -80,12 +91,12 @@ function ApplicationCard({ application }: { application: JobApplication }) {
             width: 48,
             height: 48,
             borderRadius: radii.lg,
-            backgroundColor: colors.surfaceContainer,
+            backgroundColor: accents[accentFor(application.company)],
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Text variant="h4" color={colors.primary}>
+          <Text variant="h4" color={colors.heroForeground}>
             {application.company.charAt(0).toUpperCase()}
           </Text>
         </View>

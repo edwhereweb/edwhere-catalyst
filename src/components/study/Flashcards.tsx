@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Illustration } from '@/components/ui/Illustration';
 
 interface Props {
   cards: { front: string; back: string }[];
@@ -32,17 +33,12 @@ export function Flashcards({ cards }: Props) {
         activeOpacity={0.9}
         onPress={() => setFlipped((f) => !f)}
       >
-        <Card
-          style={{
-            minHeight: 200,
-            justifyContent: 'center',
-            backgroundColor: flipped ? colors.inverseSurface : colors.card,
-          }}
-        >
-          <Text variant="label" color={flipped ? colors.inverseOnSurface : colors.mutedForeground}>
+        <Card tone="hero" accent={flipped ? 'navy' : 'violet'} style={{ minHeight: 260, justifyContent: 'center', gap: spacing.sm }}>
+          <Illustration icon="book-outline" accent={flipped ? 'navy' : 'violet'} style={{ alignSelf: 'center' }} />
+          <Text variant="label" color={colors.heroMuted} style={{ textAlign: 'center' }}>
             {flipped ? 'Answer' : 'Question'}
           </Text>
-          <Text variant="h4" color={flipped ? colors.inverseOnSurface : colors.foreground}>
+          <Text variant="h4" color={colors.heroForeground} style={{ textAlign: 'center' }}>
             {flipped ? card.back : card.front}
           </Text>
         </Card>

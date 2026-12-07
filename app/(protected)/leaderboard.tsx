@@ -13,6 +13,7 @@ import { useGetLeaderboardQuery } from '@/store/api/gamificationApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import { formatNumber } from '@/utils/format';
 import type { LeaderboardEntry, LeaderboardPeriod } from '@/types/gamification';
+import { Banner } from '@/components/ui/Banner';
 
 const PERIODS: { value: LeaderboardPeriod; label: string }[] = [
   { value: 'daily', label: 'Daily' },
@@ -45,7 +46,7 @@ function PodiumPlace({ entry, height, first = false }: { entry?: LeaderboardEntr
           backgroundColor: first ? colors.hero : colors.surfaceContainer,
         }}
       >
-        <Text variant="h3" color={first ? colors.highlight : colors.primary}>
+        <Text variant="h3" color={first ? colors.highlight : colors.brand}>
           {entry.rank}
         </Text>
         <Text variant="label" color={first ? colors.heroForeground : colors.foreground} numberOfLines={1}>
@@ -70,6 +71,12 @@ export default function LeaderboardScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title="Leaderboard" showBack />
+      <Banner
+        accent="orange"
+        icon="trophy-outline"
+        title={data?.me ? `You are #${data.me.rank}` : 'Leaderboard'}
+        message="Earn points to climb higher."
+      />
       <View style={{ flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md }}>
         {PERIODS.map((item) => (
           <Chip
@@ -106,15 +113,15 @@ export default function LeaderboardScreen() {
                     height: 52,
                     paddingHorizontal: spacing.sm,
                     borderRadius: radii.lg,
-                    backgroundColor: colors.primary,
+                    backgroundColor: colors.brand,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
-                  <Text variant="label" color={colors.primaryForeground} style={{ letterSpacing: 0 }}>
+                  <Text variant="label" color={colors.brandForeground} style={{ letterSpacing: 0 }}>
                     RANK
                   </Text>
-                  <Text variant="h4" color={colors.primaryForeground}>
+                  <Text variant="h4" color={colors.brandForeground}>
                     #{data.me.rank}
                   </Text>
                 </View>
@@ -152,7 +159,7 @@ export default function LeaderboardScreen() {
                       alignItems: 'center',
                       gap: spacing.md,
                       paddingVertical: spacing.md,
-                      borderColor: colors.primary,
+                      borderColor: colors.brand,
                       borderWidth: item.isCurrentUser ? 2 : 0,
                     }}
                   >
@@ -170,7 +177,7 @@ export default function LeaderboardScreen() {
                         </Text>
                       ) : null}
                     </View>
-                    <Text variant="button" color={colors.primary}>
+                    <Text variant="button" color={colors.brand}>
                       {formatNumber(item.points)}
                     </Text>
                   </Card>

@@ -14,6 +14,7 @@ import { Quiz } from '@/components/study/Quiz';
 import { ResourceList } from '@/components/study/ResourceList';
 import { useCompleteStudyTopicMutation, useGetStudyTopicQuery } from '@/store/api/studyApi';
 import { useTheme } from '@/theme/ThemeProvider';
+import { Banner } from '@/components/ui/Banner';
 
 type Section = 'learn' | 'cards' | 'quiz';
 
@@ -29,6 +30,14 @@ export default function TopicScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader title={topic?.title ?? 'Topic'} subtitle={topic?.moduleTitle} showBack />
+      {topic ? (
+        <Banner
+          accent="blue"
+          icon="book-outline"
+          title={topic.moduleTitle}
+          message={`About ${topic.estMinutes} minutes. You can do this.`}
+        />
+      ) : null}
       <QueryState
         isLoading={isLoading}
         isError={isError || !topic}
