@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
+import { OptionButton } from './OptionButton';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
@@ -14,7 +15,7 @@ interface Props {
 
 export function Quiz({ topicId, questions }: Props) {
   const { theme } = useTheme();
-  const { colors, spacing, radii } = theme;
+  const { colors, spacing } = theme;
   const [answers, setAnswers] = useState<number[]>(() => questions.map(() => -1));
   const [submit, { data: result, isLoading, isError, reset }] = useSubmitStudyQuizMutation();
 
@@ -54,28 +55,15 @@ export function Quiz({ topicId, questions }: Props) {
               const isCorrect = graded && graded.correctIndex === oi;
               const isWrong = graded && chosen && !graded.correct;
               return (
-                <TouchableOpacity
+                <OptionButton
                   key={oi}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected: chosen }}
+                  letter={String.fromCharCode(65 + oi)}
+                  label={option}
+                  chosen={chosen}
+                  state={isCorrect ? 'correct' : isWrong ? 'wrong' : undefined}
                   disabled={!!result}
-                  activeOpacity={0.8}
                   onPress={() => setAnswers((prev) => prev.map((a, i) => (i === qi ? oi : a)))}
-                  style={{
-                    padding: spacing.sm + 4,
-                    borderRadius: radii.lg,
-                    borderWidth: 1,
-                    borderColor: isCorrect
-                      ? colors.success
-                      : isWrong
-                        ? colors.destructive
-                        : chosen
-                          ? colors.primary
-                          : colors.border,
-                  }}
-                >
-                  <Text variant="small">{option}</Text>
-                </TouchableOpacity>
+                />
               );
             })}
             {graded?.explanation ? (

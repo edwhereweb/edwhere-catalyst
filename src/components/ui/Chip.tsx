@@ -27,13 +27,13 @@ export function Chip({ label, selected = false, onPress, style }: Props) {
           justifyContent: 'center',
           borderRadius: radii.full,
           borderWidth: 1,
-          borderColor: selected ? colors.primary : colors.border,
-          backgroundColor: selected ? colors.primary : colors.card,
+          borderColor: selected ? colors.secondary : colors.border,
+          backgroundColor: selected ? colors.secondary : colors.card,
         },
         style,
       ]}
     >
-      <Text variant="label" color={selected ? colors.primaryForeground : colors.onSurfaceVariant}>
+      <Text variant="label" color={selected ? colors.secondaryForeground : colors.onSurfaceVariant}>
         {label}
       </Text>
     </TouchableOpacity>

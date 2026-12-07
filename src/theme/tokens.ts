@@ -12,8 +12,8 @@ export const spacing = {
 export const radii = {
   sm: 6,
   md: 10,
-  lg: 14,
-  xl: 20,
+  lg: 16,
+  xl: 24,
   '2xl': 28,
   full: 9999,
 } as const;
@@ -53,8 +53,8 @@ export const shadows = {
 export const typography = {
   h1: {
     fontFamily: 'Poppins_700Bold',
-    fontSize: 28,
-    lineHeight: 36,
+    fontSize: 30,
+    lineHeight: 38,
     fontWeight: '700' as const,
     letterSpacing: -0.3,
   },

@@ -152,8 +152,8 @@ export default function LeaderboardScreen() {
                       alignItems: 'center',
                       gap: spacing.md,
                       paddingVertical: spacing.md,
-                      borderColor: item.isCurrentUser ? colors.primary : colors.outlineVariant + '55',
-                      borderWidth: item.isCurrentUser ? 2 : 1,
+                      borderColor: colors.primary,
+                      borderWidth: item.isCurrentUser ? 2 : 0,
                     }}
                   >
                     <Text variant="h4" color={colors.mutedForeground} style={{ width: 28 }}>

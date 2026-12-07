@@ -32,7 +32,7 @@ export function ActionRow({ icon, tone = 'primary', title, subtitle, actionLabel
           {subtitle}
         </Text>
       </View>
-      <Button label={actionLabel} size="sm" fullWidth={false} onPress={onPress} style={{ minWidth: 72 }} />
+      <Button label={actionLabel} variant="tonal" size="sm" fullWidth={false} onPress={onPress} style={{ minWidth: 72 }} />
     </Card>
   );
 }

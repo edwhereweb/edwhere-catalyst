@@ -44,16 +44,16 @@ export function Button({
   const variantStyles: Record<ButtonVariant, { bg: string; fg: string; border?: string }> = {
     primary: { bg: colors.primary, fg: colors.primaryForeground },
     secondary: { bg: colors.secondary, fg: colors.secondaryForeground },
-    outline: { bg: 'transparent', fg: colors.primary, border: colors.primary },
+    outline: { bg: colors.card, fg: colors.foreground, border: colors.outlineVariant },
     destructive: { bg: colors.destructive, fg: colors.destructiveForeground },
     ghost: { bg: 'transparent', fg: colors.primary },
-    tonal: { bg: colors.surfaceContainer, fg: colors.primary },
+    tonal: { bg: colors.infoLight, fg: colors.secondary },
     highlight: { bg: colors.highlight, fg: colors.onHighlight },
     onHero: { bg: 'transparent', fg: colors.heroForeground, border: colors.heroForeground + '55' },
   };
 
   const v = variantStyles[variant];
-  const height = size === 'sm' ? 40 : 52;
+  const height = size === 'sm' ? 44 : 54;
 
   return (
     <TouchableOpacity
