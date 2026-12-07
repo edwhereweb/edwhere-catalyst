@@ -42,9 +42,18 @@ export default function MockTestsScreen() {
                   {test.bestPercent != null ? (
                     <Badge label={`Best ${test.bestPercent}%`} variant="success" uppercase={false} />
                   ) : null}
+                  {test.maxAttempts ? (
+                    <Badge label={`${test.attempts}/${test.maxAttempts} attempts used`} uppercase={false} />
+                  ) : null}
                 </View>
                 <Button
-                  label={test.attempts ? 'Try Again' : 'View & Start'}
+                  label={
+                    test.maxAttempts && test.attempts >= test.maxAttempts
+                      ? 'View'
+                      : test.attempts
+                        ? 'Try Again'
+                        : 'View & Start'
+                  }
                   onPress={() => router.push(`/(protected)/mock-tests/${test.id}` as any)}
                 />
               </Card>

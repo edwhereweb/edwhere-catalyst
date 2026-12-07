@@ -33,15 +33,13 @@ function StatPill({ icon, value, label }: { icon: React.ComponentProps<typeof Io
         gap: spacing.sm,
         paddingVertical: spacing.sm + 2,
         borderRadius: radii.full,
-        backgroundColor: colors.heroForeground + '1f',
+        backgroundColor: colors.muted,
       }}
     >
-      <Ionicons name={icon} size={18} color={colors.highlight} />
+      <Ionicons name={icon} size={18} color={colors.streak} />
       <View>
-        <Text variant="button" color={colors.heroForeground}>
-          {value}
-        </Text>
-        <Text variant="label" color={colors.heroMuted} style={{ letterSpacing: 0 }}>
+        <Text variant="button">{value}</Text>
+        <Text variant="label" color={colors.mutedForeground} style={{ letterSpacing: 0 }}>
           {label}
         </Text>
       </View>
@@ -84,14 +82,14 @@ export default function ProfileScreen() {
       >
         {profile ? (
           <View style={{ gap: spacing.md }}>
-            <Card tone="hero" style={{ alignItems: 'center', gap: spacing.md }}>
+            <Card style={{ alignItems: 'center', gap: spacing.md }}>
               <Avatar name={profile.name} size={96} highlighted />
               <View style={{ alignItems: 'center', gap: spacing.xs }}>
-                <Text variant="h2" color={colors.heroForeground} style={{ textAlign: 'center' }}>
+                <Text variant="h2" style={{ textAlign: 'center' }}>
                   {profile.name}
                 </Text>
                 {profile.headline ? (
-                  <Text variant="small" color={colors.heroMuted} style={{ textAlign: 'center' }}>
+                  <Text variant="small" color={colors.mutedForeground} style={{ textAlign: 'center' }}>
                     {profile.headline}
                   </Text>
                 ) : null}
@@ -103,7 +101,7 @@ export default function ProfileScreen() {
               <Button
                 label="Share my progress"
                 icon="share-social-outline"
-                variant="onHero"
+                variant="tonal"
                 onPress={() =>
                   void Share.share({
                     message: `${profile.name} on Edwhere Catalyst: ${formatNumber(profile.points)} points, ${profile.streak}-day streak${
@@ -115,7 +113,7 @@ export default function ProfileScreen() {
               <Button
                 label="Edit Profile"
                 icon="create-outline"
-                variant="highlight"
+                variant="outline"
                 onPress={() => router.push('/(protected)/edit-profile' as any)}
               />
             </Card>

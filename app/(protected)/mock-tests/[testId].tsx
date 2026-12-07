@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, ScrollView, TouchableOpacity, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Alert, BackHandler, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useKeepAwake } from 'expo-keep-awake';
+import { usePreventScreenCapture } from 'expo-screen-capture';
 import { QueryState } from '@/components/feedback/QueryState';
+import { MockLeaderboard } from '@/components/mocktest/MockLeaderboard';
+import { CODING_LABEL, MockReport } from '@/components/mocktest/MockReport';
 import { OptionButton } from '@/components/study/OptionButton';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -9,23 +13,17 @@ import { Card } from '@/components/ui/Card';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Text } from '@/components/ui/Text';
+import { useLeaveGuard } from '@/hooks/useLeaveGuard';
 import { useGetMockTestQuery, useSubmitMockAttemptMutation } from '@/store/api/mockTestApi';
 import { useTheme } from '@/theme/ThemeProvider';
 import type {
   CodingStatus,
   MockAttemptInput,
-  MockAttemptResult,
   MockSection,
   MockTest,
 } from '@/types/mockTest';
 
 type Phase = { kind: 'intro' } | { kind: 'section'; index: number } | { kind: 'coding' } | { kind: 'report' };
-
-const CODING_LABEL: Record<CodingStatus, string> = {
-  none: 'Not attempted',
-  partial: 'Partly done',
-  solved: 'Solved',
-};
 
 /** Counts down from totalSec; restarts when runKey changes. Uses wall-clock time so it survives backgrounding. */
 function useCountdown(totalSec: number, runKey: string, onExpire: () => void) {
@@ -108,7 +106,19 @@ function Intro({ test, onStart }: { test: MockTest; onStart: () => void }) {
           </Text>
         </Card>
       ) : null}
-      <Button label="Start Test" onPress={onStart} />
+      {test.maxAttempts ? (
+        <Text variant="small" color={colors.mutedForeground}>
+          {test.attemptsLeft === 0
+            ? `You have used all ${test.maxAttempts} attempts.`
+            : `${test.attemptsLeft} of ${test.maxAttempts} attempts left.`}
+        </Text>
+      ) : null}
+      <Text variant="small" color={colors.mutedForeground}>
+        Screenshots and screen recording are blocked. Leaving the app during a question section gives one
+        warning; the second time your test is submitted.
+      </Text>
+      {test.attemptsLeft === 0 ? null : <Button label="Start Test" onPress={onStart} />}
+      <MockLeaderboard testId={test.id} />
     </View>
   );
 }
@@ -129,6 +139,7 @@ function SectionRunner({
   onSubmit: (seconds: number) => void;
 }) {
   const { colors, spacing, radii } = useTheme().theme;
+  useKeepAwake();
   const [qi, setQi] = useState(0);
   const [flags, setFlags] = useState<boolean[]>(() => section.questions.map(() => false));
   const startedAt = useRef(Date.now());
@@ -196,7 +207,7 @@ function SectionRunner({
             letter={String.fromCharCode(65 + oi)}
             label={option}
             chosen={answers[qi] === oi}
-            onPress={() => onAnswer(qi, answers[qi] === oi ? -1 : oi)}
+            onPress={() => onAnswer(qi, oi)}
           />
         ))}
       </Card>
@@ -295,168 +306,9 @@ function CodingRound({
   );
 }
 
-function Report({
-  test,
-  answers,
-  status,
-  result,
-  isLoading,
-  isError,
-  onRetry,
-  onExit,
-}: {
-  test: MockTest;
-  answers: Record<string, number[]>;
-  status: Record<string, CodingStatus>;
-  result?: MockAttemptResult;
-  isLoading: boolean;
-  isError: boolean;
-  onRetry: () => void;
-  onExit: () => void;
-}) {
-  const { colors, spacing } = useTheme().theme;
-  const [review, setReview] = useState(false);
-
-  if (!result) {
-    return (
-      <View style={{ gap: spacing.md, paddingVertical: spacing.xl }}>
-        <Text variant="body" color={isError ? colors.destructive : colors.mutedForeground}>
-          {isError
-            ? 'Could not submit your attempt. Your answers are kept, so try again.'
-            : 'Submitting your attempt…'}
-        </Text>
-        {isError ? <Button label="Try again" loading={isLoading} onPress={onRetry} /> : null}
-      </View>
-    );
-  }
-
-  const { score, total } = result;
-  const topics: Record<string, { right: number; all: number }> = {};
-  test.sections.forEach((s) => {
-    const key = result.sections.find((r) => r.key === s.key);
-    s.questions.forEach((q, i) => {
-      const t = (topics[q.topic] ??= { right: 0, all: 0 });
-      t.all += 1;
-      if (answers[s.key][i] === key?.review[i]?.correctIndex) t.right += 1;
-    });
-  });
-  const weak = Object.entries(topics)
-    .filter(([, v]) => v.right / v.all < 0.6)
-    .map(([k]) => k);
-
-  return (
-    <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
-      <Card tone="hero" style={{ gap: spacing.xs }}>
-        <Text variant="h1" color="#ffffff">
-          {score}/{total}
-        </Text>
-        <Text variant="small" color="#ffffff">
-          {Math.round((score / Math.max(total, 1)) * 100)}% on the MCQ sections · {Math.round(result.totalSeconds / 60)} min
-          in total
-        </Text>
-      </Card>
-
-      <Card style={{ gap: spacing.sm }}>
-        <Text variant="h4">Sections</Text>
-        {test.sections.map((s) => {
-          const r = result.sections.find((x) => x.key === s.key);
-          return (
-            <View key={s.key} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text variant="small">{s.title}</Text>
-              <Text variant="small">
-                {r?.correct ?? 0}/{r?.total ?? s.questions.length} · {Math.round((r?.seconds ?? 0) / 60)} min
-              </Text>
-            </View>
-          );
-        })}
-      </Card>
-
-      <Card style={{ gap: spacing.sm }}>
-        <Text variant="h4">By topic</Text>
-        {Object.entries(topics).map(([name, v]) => (
-          <View key={name} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text variant="small">{name}</Text>
-            <Text variant="small" color={v.right / v.all < 0.6 ? colors.destructive : colors.foreground}>
-              {v.right}/{v.all}
-            </Text>
-          </View>
-        ))}
-        {weak.length ? (
-          <Text variant="small" color={colors.mutedForeground}>
-            Revise: {weak.join(', ')}
-          </Text>
-        ) : (
-          <Text variant="small" color={colors.success}>
-            No weak topics. Nice work.
-          </Text>
-        )}
-      </Card>
-
-      {test.coding.problems.length ? (
-        <Card style={{ gap: spacing.sm }}>
-          <Text variant="h4">Coding (self-reported)</Text>
-          {test.coding.problems.map((p) => (
-            <View key={p.key} style={{ gap: 2 }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                <Text variant="small">{p.title}</Text>
-                <Text variant="small">{CODING_LABEL[status[p.key] ?? 'none']}</Text>
-              </View>
-              <Text variant="label" color={colors.mutedForeground}>
-                {result.coding.find((c) => c.key === p.key)?.approach}
-              </Text>
-            </View>
-          ))}
-        </Card>
-      ) : null}
-
-      <Button
-        label={review ? 'Hide answers' : 'Review answers'}
-        variant="outline"
-        onPress={() => setReview((v) => !v)}
-      />
-      {review
-        ? test.sections.map((s) => {
-            const r = result.sections.find((x) => x.key === s.key);
-            return (
-              <View key={s.key} style={{ gap: spacing.sm }}>
-                <Text variant="h4">{s.title}</Text>
-                {s.questions.map((q, i) => {
-                  const picked = answers[s.key][i];
-                  const key = r?.review[i];
-                  const ok = picked === key?.correctIndex;
-                  return (
-                    <Card key={i} style={{ gap: spacing.xs }}>
-                      <Text variant="body">
-                        {i + 1}. {q.question}
-                      </Text>
-                      <Text variant="small" color={ok ? colors.success : colors.destructive}>
-                        Your answer: {picked >= 0 ? q.options[picked] : 'Not answered'}
-                      </Text>
-                      {!ok && key ? (
-                        <Text variant="small" color={colors.success}>
-                          Correct: {q.options[key.correctIndex]}
-                        </Text>
-                      ) : null}
-                      {key?.explanation ? (
-                        <Text variant="small" color={colors.mutedForeground}>
-                          {key.explanation}
-                        </Text>
-                      ) : null}
-                    </Card>
-                  );
-                })}
-              </View>
-            );
-          })
-        : null}
-      <Button label="Done" onPress={onExit} />
-    </View>
-  );
-}
-
 function MockTestRunner({ test }: { test: MockTest }) {
   const router = useRouter();
-  const [submit, { data: result, isLoading, isError }] = useSubmitMockAttemptMutation();
+  const [submit, { data: result, isLoading, error }] = useSubmitMockAttemptMutation();
 
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
   const [answers, setAnswers] = useState<Record<string, number[]>>(() =>
@@ -480,12 +332,8 @@ function MockTestRunner({ test }: { test: MockTest }) {
     submit({ testId: test.id, body: { ...payload(), codingSeconds: secs } });
   };
 
-  const submitSection = (index: number, secs: number) => {
-    const section = test.sections[index];
-    setSeconds((prev) => ({ ...prev, [section.key]: secs }));
-    if (index + 1 < test.sections.length) return setPhase({ kind: 'section', index: index + 1 });
-    if (test.coding.problems.length) return setPhase({ kind: 'coding' });
-    // No coding round: the last section's time is not in state yet, so send it explicitly.
+  // The last section's time is not in state yet when we send, so pass it explicitly.
+  const sendFrom = (key: string, secs: number) => {
     setPhase({ kind: 'report' });
     submit({
       testId: test.id,
@@ -494,24 +342,61 @@ function MockTestRunner({ test }: { test: MockTest }) {
         sections: test.sections.map((s) => ({
           key: s.key,
           answers: answers[s.key],
-          seconds: s.key === section.key ? secs : (seconds[s.key] ?? 0),
+          seconds: s.key === key ? secs : (seconds[s.key] ?? 0),
         })),
       },
     });
   };
 
+  // Set once the guard ends the test, so a still-open "Submit section?" dialog cannot reopen it.
+  const ended = useRef(false);
+  const sectionStartedAt = useRef(0);
+
+  const submitSection = (index: number, secs: number) => {
+    if (ended.current) return;
+    const section = test.sections[index];
+    setSeconds((prev) => ({ ...prev, [section.key]: secs }));
+    if (index + 1 < test.sections.length) return startSection(index + 1);
+    if (test.coding.problems.length) return setPhase({ kind: 'coding' });
+    sendFrom(section.key, secs);
+  };
+
+  const startSection = (index: number) => {
+    sectionStartedAt.current = Date.now();
+    setPhase({ kind: 'section', index });
+  };
+
+  useLeaveGuard(phase.kind === 'section', (times) => {
+    if (phase.kind !== 'section') return;
+    if (times === 1) {
+      Alert.alert('You left the test', 'This is your only warning. Leave again and your test is submitted.');
+      return;
+    }
+    ended.current = true;
+    Alert.alert('Test submitted', 'You left the app twice during the test.');
+    sendFrom(test.sections[phase.index].key, Math.round((Date.now() - sectionStartedAt.current) / 1000));
+  });
+
   const running = phase.kind === 'section' || phase.kind === 'coding';
+  // Backing out would drop the attempt unrecorded, a free retry after seeing the questions.
+  useEffect(() => {
+    if (!running) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
+    return () => sub.remove();
+  }, [running]);
+
   const current = phase.kind === 'section' ? test.sections[phase.index] : null;
 
   return (
     <Screen scroll padded>
+      <Stack.Screen options={{ gestureEnabled: !running }} />
       <ScreenHeader
         title={test.title}
         subtitle={phase.kind === 'report' ? 'Your result' : test.company}
         showBack={!running}
       />
       {phase.kind === 'intro' ? (
-        <Intro test={test} onStart={() => setPhase({ kind: 'section', index: 0 })} />
+        <Intro test={test} onStart={() => startSection(0)} />
       ) : null}
       {phase.kind === 'section' && current ? (
         <SectionRunner
@@ -538,13 +423,13 @@ function MockTestRunner({ test }: { test: MockTest }) {
         />
       ) : null}
       {phase.kind === 'report' ? (
-        <Report
+        <MockReport
           test={test}
           answers={answers}
           status={status}
           result={result}
           isLoading={isLoading}
-          isError={isError}
+          error={error}
           onRetry={send}
           onExit={() => router.replace('/(protected)/mock-tests' as any)}
         />
@@ -554,6 +439,8 @@ function MockTestRunner({ test }: { test: MockTest }) {
 }
 
 export default function MockTestRunScreen() {
+  // Android: also blanks the screen for Circle to Search, assistants and screen sharing.
+  usePreventScreenCapture('mock-test');
   const { testId } = useLocalSearchParams<{ testId: string }>();
   const { data, isLoading, isError, refetch } = useGetMockTestQuery(String(testId));
 

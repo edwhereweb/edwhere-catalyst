@@ -15,6 +15,7 @@ import { DailyCard } from '@/components/engagement/DailyCard';
 import { ReadinessCard } from '@/components/engagement/ReadinessCard';
 import { SquadCard } from '@/components/engagement/SquadCard';
 import { TodayPlanCard } from '@/components/study/TodayPlanCard';
+import { MockTestCard } from '@/components/mocktest/MockTestCard';
 import { useGetDashboardQuery, useGetLeaderboardQuery } from '@/store/api/gamificationApi';
 import { useGetPlacementProfileQuery } from '@/store/api/placementApi';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -59,6 +60,11 @@ function pace(done: number, target: number) {
   return { label: 'Behind', variant: 'destructive' as const };
 }
 
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+
 export default function DashboardScreen() {
   const { theme } = useTheme();
   const { colors, spacing, radii } = theme;
@@ -71,7 +77,7 @@ export default function DashboardScreen() {
   return (
     <Screen scroll padded>
       <ScreenHeader
-        title={data ? `Hello, ${data.firstName} 👋` : 'Dashboard'}
+        title={data ? `${greeting()}, ${data.firstName}` : 'Dashboard'}
         subtitle="Stay disciplined, your dream job is closer every week."
         accessory={data ? <StreakPill days={data.streak} /> : undefined}
       />
@@ -85,54 +91,43 @@ export default function DashboardScreen() {
         {data ? (
           <View style={{ gap: spacing.md }}>
             <ReadinessCard readiness={data.readiness} />
+            <Text variant="h3" style={{ marginTop: spacing.sm }}>Today</Text>
             <DailyCard />
             <TodayPlanCard />
-            <SquadCard />
+            <MockTestCard />
 
-            <Card tone="hero" style={{ gap: spacing.md }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-                <View style={{ flex: 1, gap: spacing.sm }}>
-                  <Badge
-                    label={pace(data.weeklyApplications.done, data.weeklyApplications.target).label}
-                    variant={pace(data.weeklyApplications.done, data.weeklyApplications.target).variant}
-                  />
-                  <Text variant="h3" color={colors.heroForeground}>
-                    Weekly Applications
-                  </Text>
-                  <Text variant="small" color={colors.heroMuted}>
-                    {Math.max(0, data.weeklyApplications.target - data.weeklyApplications.done)} more to
-                    hit this week's target.
-                  </Text>
-                </View>
-                <ProgressRing
-                  value={(data.weeklyApplications.done / Math.max(1, data.weeklyApplications.target)) * 100}
-                  size={92}
-                  stroke={9}
-                  color={colors.highlight}
-                  trackColor={colors.heroForeground + '33'}
-                >
-                  <Text variant="h3" color={colors.heroForeground}>
-                    {data.weeklyApplications.done}/{data.weeklyApplications.target}
-                  </Text>
-                </ProgressRing>
-              </View>
-              {placementProfile?.isActive ? (
-                <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                  <Button
-                    label="Log New"
-                    icon="add"
-                    onPress={() => router.push('/(protected)/placement/log-application' as any)}
-                    style={{ flex: 1 }}
-                  />
-                  <Button
-                    label="Explore Jobs"
-                    variant="onHero"
-                    onPress={() => router.navigate('/(protected)/(tabs)/jobs' as any)}
-                    style={{ flex: 1 }}
-                  />
-                </View>
-              ) : null}
-            </Card>
+            <Text variant="h3" style={{ marginTop: spacing.sm }}>This week</Text>
+            <View style={{ flexDirection: 'row', gap: spacing.md }}>
+              {[
+                { label: 'Applications', done: data.weeklyApplications.done, target: data.weeklyApplications.target, unit: '', color: colors.primary },
+                { label: 'Skill hours', done: data.skillHours.done, target: data.skillHours.target, unit: 'h', color: colors.xp },
+              ].map((m) => {
+                const p = pace(m.done, m.target);
+                return (
+                  <Card key={m.label} style={{ flex: 1, gap: spacing.sm, padding: spacing.md }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Text variant="label" color={colors.mutedForeground}>{m.label}</Text>
+                      <Badge label={p.label} variant={p.variant} />
+                    </View>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                      <ProgressRing value={(m.done / Math.max(1, m.target)) * 100} size={64} stroke={8} color={m.color}>
+                        <Text variant="label" color={m.color}>{m.done}{m.unit}/{m.target}{m.unit}</Text>
+                      </ProgressRing>
+                    </View>
+                  </Card>
+                );
+              })}
+            </View>
+            {placementProfile?.isActive ? (
+              <Button
+                label="Log an application"
+                icon="add"
+                variant="tonal"
+                onPress={() => router.push('/(protected)/placement/log-application' as any)}
+              />
+            ) : null}
+
+            <SquadCard />
 
             <Card tone="tinted" style={{ gap: spacing.md }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -170,37 +165,6 @@ export default function DashboardScreen() {
                 label="View Full Rankings"
                 variant="outline"
                 onPress={() => router.push('/(protected)/leaderboard' as any)}
-              />
-            </Card>
-
-            <Card style={{ gap: spacing.md }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-                <View style={{ flex: 1, gap: spacing.sm }}>
-                  <Badge
-                    label={pace(data.skillHours.done, data.skillHours.target).label}
-                    variant={pace(data.skillHours.done, data.skillHours.target).variant}
-                  />
-                  <Text variant="h3">Skill Building</Text>
-                  <Text variant="small" color={colors.mutedForeground}>
-                    Target: {data.skillHours.target} hrs / week
-                  </Text>
-                </View>
-                <ProgressRing
-                  value={(data.skillHours.done / Math.max(1, data.skillHours.target)) * 100}
-                  size={92}
-                  stroke={9}
-                  color={colors.primary}
-                >
-                  <Text variant="h3" color={colors.primary}>
-                    {data.skillHours.done}h
-                  </Text>
-                </ProgressRing>
-              </View>
-              <Button
-                label="Explore Labs"
-                variant="tonal"
-                icon="rocket-outline"
-                onPress={() => router.navigate('/(protected)/(tabs)/labs' as any)}
               />
             </Card>
 

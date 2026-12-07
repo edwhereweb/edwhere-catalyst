@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
@@ -32,8 +33,12 @@ export default function StartPlanScreen() {
 
   const onStart = async () => {
     if (!selected || !validDays) return;
-    await requestPlan({ trackId: selected.id, days: dayCount }).unwrap();
-    router.replace('/(protected)/(tabs)' as any);
+    try {
+      await requestPlan({ trackId: selected.id, days: dayCount }).unwrap();
+      router.replace('/(protected)/(tabs)' as any);
+    } catch {
+      // startFailed shows the error message
+    }
   };
 
   return (
@@ -62,10 +67,19 @@ export default function StartPlanScreen() {
                   <Card
                     style={{
                       gap: spacing.xs,
-                      borderColor: selected?.id === track.id ? colors.primary : colors.border + '40',
+                      borderWidth: 2,
+                      borderColor: selected?.id === track.id ? colors.primary : 'transparent',
+                      backgroundColor: selected?.id === track.id ? colors.primaryLight : colors.card,
                     }}
                   >
-                    <Text variant="h4">{track.title}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
+                      <Text variant="h4" style={{ flex: 1 }}>{track.title}</Text>
+                      <Ionicons
+                        name={selected?.id === track.id ? 'checkmark-circle' : 'ellipse-outline'}
+                        size={24}
+                        color={selected?.id === track.id ? colors.primary : colors.outlineVariant}
+                      />
+                    </View>
                     <Text variant="small" color={colors.mutedForeground}>
                       {track.description}
                     </Text>

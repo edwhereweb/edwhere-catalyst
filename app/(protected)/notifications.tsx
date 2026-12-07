@@ -94,14 +94,14 @@ export default function NotificationsScreen() {
                   style={{
                     flexDirection: 'row',
                     gap: spacing.md,
-                    borderLeftWidth: 4,
-                    borderLeftColor: item.read ? colors.outlineVariant : colors.primary,
+                    opacity: item.read ? 0.7 : 1,
                   }}
                 >
                   <IconTile icon={style.icon} tone={style.tone} />
                   <View style={{ flex: 1, gap: spacing.xs }}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm }}>
                       <Text variant="h4" style={{ flex: 1 }} numberOfLines={2}>
+                        {item.read ? '' : '● '}
                         {item.title}
                       </Text>
                       <Text variant="label" color={colors.mutedForeground}>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Linking, Pressable, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -12,6 +11,7 @@ import { Text } from '@/components/ui/Text';
 import { QueryState } from '@/components/feedback/QueryState';
 import { Flashcards } from '@/components/study/Flashcards';
 import { Quiz } from '@/components/study/Quiz';
+import { ResourceList } from '@/components/study/ResourceList';
 import { useCompleteStudyTopicMutation, useGetStudyTopicQuery } from '@/store/api/studyApi';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -80,33 +80,7 @@ export default function TopicScreen() {
                 )}
               </Card>
             ) : null}
-            {section === 'learn' && topic.resources?.length ? (
-              <Card style={{ gap: spacing.xs }}>
-                <Text variant="label" color={colors.mutedForeground}>
-                  Watch and read
-                </Text>
-                {topic.resources.map((r) => (
-                  <Pressable
-                    key={r.url}
-                    accessibilityRole="link"
-                    onPress={() => Linking.openURL(r.url)}
-                    style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs }}
-                  >
-                    <Ionicons
-                      name={r.kind === 'video' ? 'logo-youtube' : 'link-outline'}
-                      size={22}
-                      color={colors.primary}
-                    />
-                    <View style={{ flex: 1 }}>
-                      <Text variant="body">{r.title}</Text>
-                      <Text variant="small" color={colors.mutedForeground}>
-                        {[r.channel, r.language].filter(Boolean).join(' · ')}
-                      </Text>
-                    </View>
-                  </Pressable>
-                ))}
-              </Card>
-            ) : null}
+            {section === 'learn' && topic.resources?.length ? <ResourceList resources={topic.resources} /> : null}
             {section === 'learn' && topic.notes ? (
               <Card style={{ gap: spacing.sm }}>
                 <Text variant="label" color={colors.mutedForeground}>

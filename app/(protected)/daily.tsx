@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
+import { usePreventScreenCapture } from 'expo-screen-capture';
+import { OptionButton } from '@/components/study/OptionButton';
+import { ProgressBar } from '@/components/ui/ProgressBar';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/ui/Button';
@@ -13,8 +16,9 @@ import { useGetDailyQuery, useSubmitDailyMutation } from '@/store/api/gamificati
 import { useTheme } from '@/theme/ThemeProvider';
 
 export default function DailyScreen() {
+  usePreventScreenCapture('daily');
   const { theme } = useTheme();
-  const { colors, spacing, radii } = theme;
+  const { colors, spacing } = theme;
   const router = useRouter();
   const { data, isLoading, isError, refetch } = useGetDailyQuery();
   const [submit, { data: result, isLoading: submitting, isError: submitFailed }] = useSubmitDailyMutation();
@@ -52,6 +56,15 @@ export default function DailyScreen() {
               </Card>
             ) : null}
 
+            {!result ? (
+              <View style={{ gap: spacing.xs }}>
+                <Text variant="label" color={colors.mutedForeground}>
+                  {answers.filter((a) => a >= 0).length} of {questions.length} answered
+                </Text>
+                <ProgressBar value={(answers.filter((a) => a >= 0).length / questions.length) * 100} />
+              </View>
+            ) : null}
+
             {questions.map((q, qi) => {
               const graded = result?.results[qi];
               return (
@@ -66,28 +79,15 @@ export default function DailyScreen() {
                     const correct = graded && graded.correctIndex === oi;
                     const wrong = graded && chosen && !graded.correct;
                     return (
-                      <TouchableOpacity
+                      <OptionButton
                         key={oi}
-                        accessibilityRole="radio"
-                        accessibilityState={{ selected: chosen }}
+                        letter={String.fromCharCode(65 + oi)}
+                        label={option}
+                        chosen={chosen}
+                        state={correct ? 'correct' : wrong ? 'wrong' : undefined}
                         disabled={!!result}
-                        activeOpacity={0.8}
                         onPress={() => setAnswers((prev) => Object.assign([...prev], { [qi]: oi }))}
-                        style={{
-                          padding: spacing.md,
-                          borderRadius: radii.lg,
-                          borderWidth: 1.5,
-                          borderColor: correct
-                            ? colors.success
-                            : wrong
-                              ? colors.destructive
-                              : chosen
-                                ? colors.primary
-                                : colors.outlineVariant,
-                        }}
-                      >
-                        <Text variant="small">{option}</Text>
-                      </TouchableOpacity>
+                      />
                     );
                   })}
                   {graded?.explanation ? (

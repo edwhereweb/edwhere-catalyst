@@ -122,7 +122,6 @@ export function ScreenHeader({
         ) : (
           <BrandMark />
         )}
-        {showBack ? <BrandMark compact /> : null}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
           {accessory}
           {showNotifications ? (

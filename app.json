@@ -22,6 +22,7 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/withNoSplitScreen",
       "expo-secure-store",
       "expo-notifications",
       [

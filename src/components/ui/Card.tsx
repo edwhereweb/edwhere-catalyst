@@ -26,8 +26,7 @@ export function Card({ children, tone = 'default', style }: Props) {
           }
         : {
             backgroundColor: colors.card,
-            borderWidth: 1,
-            borderColor: colors.outlineVariant + '55',
+            borderWidth: 0,
             ...shadows.card,
           };
 
