@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { View, ScrollView, StatusBar, StyleProp, ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
+import { BottomTabBarHeightContext } from 'expo-router/js-tabs';
 import { useTheme } from '@/theme/ThemeProvider';
 
 interface Props {

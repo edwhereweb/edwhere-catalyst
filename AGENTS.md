@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-Student-facing mobile app for the Edwhere LMS platform. Built with React Native (Expo SDK 52), targeting iOS and Android. No instructor module — focused entirely on learning consumption (discovering courses, watching lessons, completing quizzes) and **Career Placement** (an access-controlled module for authorized students to view job listings, apply for roles, and track application statuses).
+Student-facing mobile app for the Edwhere LMS platform. Built with React Native (Expo SDK 57), targeting iOS and Android. No instructor module — focused entirely on learning consumption (discovering courses, watching lessons, completing quizzes) and **Career Placement** (an access-controlled module for authorized students to view job listings, apply for roles, and track application statuses).
 
 ## Tech Stack
 
-- **Framework**: React Native 0.76, Expo SDK 52, Expo Router v4 (file-based routing)
+- **Framework**: React Native 0.86, Expo SDK 57, Expo Router (file-based routing)
 - **Language**: TypeScript (strict mode, `@/*` path alias → `src/*`)
 - **State**: Redux Toolkit + RTK Query — no Zustand, no MobX
 - **Auth**: Clerk (`@clerk/clerk-expo`) with `expo-secure-store` token cache

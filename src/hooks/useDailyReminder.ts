@@ -7,7 +7,7 @@ const REMINDER_HOUR = 19;
 const DAYS_AHEAD = 7;
 
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({ shouldShowAlert: true, shouldPlaySound: false, shouldSetBadge: false })
+  handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false })
 });
 
 /**

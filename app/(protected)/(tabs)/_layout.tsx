@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { ColorValue, View } from 'react-native';
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,7 +9,7 @@ import { useGetPlacementProfileQuery } from '@/store/api/placementApi';
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
 function tabIcon(active: IconName, inactive: IconName, tint: string) {
-  function TabIcon({ color, size, focused }: { color: string; size: number; focused: boolean }) {
+  function TabIcon({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) {
     return (
       <View
         style={{
